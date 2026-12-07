@@ -2,10 +2,6 @@ import { RESTAURANT, RESTAURANT_MAPS_URL } from '../data/restaurant.data';
 
 const SCRIPT_ID = 'restaurant-structured-data';
 
-/**
- * Adds schema.org Restaurant JSON-LD (address, phone, hours) to <head>, generated from the
- * same RESTAURANT config the UI uses, so search engines and maps see one consistent address.
- */
 export function addRestaurantStructuredData(doc: Document): void {
   if (doc.getElementById(SCRIPT_ID)) return;
 

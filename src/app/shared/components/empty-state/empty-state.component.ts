@@ -1,7 +1,6 @@
 import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
-/** Friendly empty/zero-result message; project action buttons as content. */
 @Component({
   selector: 'app-empty-state',
   standalone: true,

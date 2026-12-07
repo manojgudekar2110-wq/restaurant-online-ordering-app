@@ -1,14 +1,6 @@
-/**
- * Static restaurant details (sample data; would come from an API in production).
- * Everything address-related in the UI (header, footer, pickup info, confirmation,
- * structured data) is derived from this one object, so update it here only.
- */
 export interface OpeningHours {
-  /** Display label, e.g. "Mon – Fri". */
   days: string;
-  /** Display label, e.g. "11:00 am – 11:00 pm". */
   time: string;
-  /** Machine-readable values for structured data (schema.org). */
   dayOfWeek: string[];
   opens: string;
   closes: string;
@@ -67,18 +59,14 @@ export const RESTAURANT: RestaurantInfo = {
 
 const { address } = RESTAURANT;
 
-/** Address split into display lines, e.g. for <address> blocks. */
 export const RESTAURANT_ADDRESS_LINES: readonly string[] = [
   address.street,
   `${address.area}, ${address.city} ${address.postalCode}`,
   `${address.state}, ${address.country}`,
 ];
 
-/** Single-line address, e.g. "CraveBite Kitchen, Shop 4, …, Pune 411001, Maharashtra, India". */
 export const RESTAURANT_FULL_ADDRESS = [RESTAURANT.kitchenName, ...RESTAURANT_ADDRESS_LINES].join(', ');
 
-/** Short location label for tight spaces (header pill). */
 export const RESTAURANT_SHORT_LOCATION = `${address.area}, ${address.city}`;
 
-/** Opens the address in the user's maps app / Google Maps. */
 export const RESTAURANT_MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(RESTAURANT_FULL_ADDRESS)}`;

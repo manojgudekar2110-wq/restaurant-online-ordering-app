@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
-/** Indian food-labelling mark: green square for vegetarian, red for non-vegetarian. */
 @Component({
   selector: 'app-veg-mark',
   standalone: true,

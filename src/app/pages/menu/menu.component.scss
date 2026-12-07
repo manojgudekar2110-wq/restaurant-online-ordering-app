@@ -2,20 +2,14 @@
 
 :host {
   display: block;
-  /* Height of the search row on phones: 12px padding + 48px input. */
   --menu-search-h: 60px;
 }
 
-/*
- * Pinned under the header while scrolling the list. On phones it sticks with a negative offset,
- * so the search row slides up under the (opaque, higher z-index) header and only the quick
- * filters and category pills stay visible.
- */
 .toolbar {
   position: sticky;
   top: calc(var(--cb-header-h) - var(--menu-search-h));
   z-index: 10;
-  background: #fff; // solid: a backdrop blur here would be re-rendered on every scroll frame
+  background: #fff;
   border-bottom: 1px solid var(--cb-line);
 }
 
@@ -45,10 +39,10 @@
   padding-left: 42px;
   padding-right: 44px;
   border-radius: var(--cb-radius-md);
-  font-size: 1rem; // no iOS zoom on focus
+  font-size: 1rem;
 
   &::-webkit-search-cancel-button {
-    display: none; // we render our own, larger clear button
+    display: none;
   }
 }
 
@@ -69,7 +63,6 @@
   }
 }
 
-/* Phones: each row scrolls sideways, edge to edge. */
 .toolbar__filters,
 .toolbar__pills {
   display: flex;
@@ -213,7 +206,6 @@
 }
 
 @include up(md) {
-  /* Room for everything: the whole toolbar stays visible. Search and quick filters share a row. */
   .toolbar {
     top: var(--cb-header-h);
   }

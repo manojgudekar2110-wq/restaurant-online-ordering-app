@@ -58,7 +58,6 @@ export class CartComponent {
     }
   }
 
-  /** Removes the line and offers an Undo that restores the previous quantity. */
   remove(item: CartItem): void {
     const { food, quantity } = item;
     this.cart.remove(food.id);

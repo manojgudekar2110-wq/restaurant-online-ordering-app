@@ -2,7 +2,6 @@ import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { PRICING } from '@core/utils/pricing';
 
-/** Touch-friendly − / qty / + control used on cards, the detail sheet and the cart. */
 @Component({
   selector: 'app-quantity-stepper',
   standalone: true,

@@ -10,7 +10,6 @@ const LAST_ORDER_KEY = 'cravebite-last-order';
 export class OrderService {
   private readonly storage = inject(StorageService);
 
-  /** Builds the order from the cart snapshot, stores it locally (no backend) and returns it. */
   placeOrder(customer: CustomerDetails, items: readonly CartItem[]): PlacedOrder {
     const isPickup = customer.orderType === 'pickup';
     const order: PlacedOrder = {
@@ -40,7 +39,6 @@ export class OrderService {
 
   getLastOrder(): PlacedOrder | null {
     const order = this.storage.get<PlacedOrder | null>(LAST_ORDER_KEY, null);
-    // Ignore anything that doesn't match the current shape (e.g. data from an older app version).
     const isValid = !!order && typeof order.orderId === 'string' && !!order.totals && Array.isArray(order.items) && !!order.customer;
     return isValid ? order : null;
   }

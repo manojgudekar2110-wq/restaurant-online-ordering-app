@@ -3,28 +3,14 @@ import { Category, Food, Menu, MenuCriteria } from '../models/food.model';
 
 export const ALL_CATEGORIES = 'All';
 
-/** Mock menu "API". Preloaded by index.html and cached by the service worker for offline use. */
 export const MENU_URL = 'assets/data/menu.json';
 
-/** Lower-cases and strips accents, so "jalapenos" finds "jalapeños". */
 export function normalizeText(text: string): string {
   return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
-/**
- * Read-only access to the menu.
- *
- * The menu is loaded once at startup (APP_INITIALIZER), outside the JavaScript bundle, so it can
- * grow to thousands of dishes without slowing the app's startup code, and a menu change doesn't
- * invalidate the cached app code. Lookups are indexed up front so filtering stays fast
- * on large menus:
- * - by id (O(1))
- * - by category (no full scan)
- * - with a pre-normalised search string for each dish (no per-keystroke string building)
- */
 @Injectable({ providedIn: 'root' })
 export class FoodService {
-  /** True when the menu couldn't be loaded (for example, first visit while offline). */
   loadFailed = false;
 
   private menu: Menu = { categories: [], foods: [] };
@@ -41,7 +27,6 @@ export class FoodService {
     return this.menu.categories;
   }
 
-  /** Fetches and indexes the menu. Never rejects: a failure leaves an empty menu and sets `loadFailed`. */
   async load(url = MENU_URL): Promise<void> {
     try {
       const response = await fetch(url);
@@ -54,7 +39,6 @@ export class FoodService {
     }
   }
 
-  /** Replaces the menu and rebuilds the lookup indexes. */
   setMenu(menu: Menu): void {
     const foods = Array.isArray(menu?.foods) ? menu.foods : [];
     const categories = Array.isArray(menu?.categories) ? menu.categories : [];
@@ -84,11 +68,6 @@ export class FoodService {
     return this.byCategory.has(name);
   }
 
-  /**
-   * Filters by category, diet, minimum rating and free text. Every word of the query must appear
-   * somewhere in the dish's name, description, category or ingredients, so "paneer burger"
-   * finds the dish even though the words aren't next to each other.
-   */
   filter({ term = '', category = ALL_CATEGORIES, diet = null, minRating = null }: MenuCriteria = {}): readonly Food[] {
     const pool = category === ALL_CATEGORIES ? this.foods : this.byCategory.get(category) ?? [];
     const words = normalizeText(term).split(/\s+/).filter(Boolean);

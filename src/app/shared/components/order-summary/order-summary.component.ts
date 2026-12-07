@@ -6,7 +6,6 @@ import { OrderTotals, OrderType } from '@core/models/cart.model';
 import { PRICING, amountToFreeDelivery } from '@core/utils/pricing';
 import { PricePipe } from '../../pipes/price.pipe';
 
-/** Bill breakdown shared by the cart, checkout and confirmation pages. */
 @Component({
   selector: 'app-order-summary',
   standalone: true,

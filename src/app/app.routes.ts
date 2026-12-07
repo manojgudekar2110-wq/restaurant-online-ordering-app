@@ -1,10 +1,5 @@
 import { Routes } from '@angular/router';
 
-/**
- * Every page is a standalone component, lazily loaded into its own chunk. Each chunk holds only
- * what that page's template imports. `PreloadAllModules` (see app.config.ts) fetches them in the
- * background once the first page is up.
- */
 export const APP_ROUTES: Routes = [
   {
     path: '',

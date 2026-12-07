@@ -8,5 +8,4 @@ if (environment.production) {
   enableProdMode();
 }
 
-// Standalone bootstrap: no root NgModule. Providers live in app.config.ts, routes in app.routes.ts.
 bootstrapApplication(AppComponent, appConfig).catch((err) => console.error(err));

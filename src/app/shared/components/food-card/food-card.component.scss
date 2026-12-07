@@ -5,7 +5,6 @@
   height: 100%;
 }
 
-/* ---------- Phone first: horizontal list row (image on the right) ---------- */
 .card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 112px;
@@ -112,7 +111,7 @@
 }
 
 .card__reviews {
-  position: relative; // keeps the visually-hidden " reviews" inside the (scrollable) carousel
+  position: relative;
   font-weight: 500;
   color: var(--cb-muted);
 }
@@ -147,7 +146,6 @@
   font-size: 0.875rem;
 }
 
-/* ---------- Tile layout: always for `tile`, and for `row` from 600px up ---------- */
 @mixin tile-layout {
   grid-template-columns: 1fr;
   grid-template-areas: 'media' 'body';

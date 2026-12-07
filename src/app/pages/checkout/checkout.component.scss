@@ -60,7 +60,7 @@
   input,
   textarea {
     width: 100%;
-    font-size: 1rem; // >= 16px: no iOS zoom on focus
+    font-size: 1rem;
   }
 
   textarea {
@@ -105,7 +105,6 @@
   color: var(--cb-muted);
 }
 
-/* PrimeNG SelectButton styled as two large tappable cards. */
 :host ::ng-deep .order-type {
   display: grid;
   grid-template-columns: 1fr 1fr;

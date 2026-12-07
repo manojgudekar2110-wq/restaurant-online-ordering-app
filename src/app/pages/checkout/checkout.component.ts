@@ -22,7 +22,6 @@ import { ImgFallbackDirective } from '@shared/directives/img-fallback.directive'
 import { ImageSizePipe } from '@shared/pipes/image.pipes';
 import { PricePipe } from '@shared/pipes/price.pipe';
 
-/** Indian mobile number: 10 digits starting 6–9. */
 const PHONE_PATTERN = /^[6-9]\d{9}$/;
 const ADDRESS_VALIDATORS = [Validators.required, Validators.minLength(10), Validators.maxLength(250)];
 
@@ -93,7 +92,6 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     this.form.controls.orderType.valueChanges.pipe(startWith(this.form.controls.orderType.value)),
   );
 
-  /** Live totals: switching to pickup immediately drops the delivery fee. */
   readonly vm$: Observable<CheckoutViewModel> = combineLatest([this.cart.items$, this.orderType$]).pipe(
     map(([items, orderType]) => ({
       items,
@@ -111,7 +109,6 @@ export class CheckoutComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.prefillFromLastOrder();
 
-    // Address is only required for delivery.
     this.orderType$.pipe(takeUntil(this.destroy$)).subscribe((orderType) => {
       const address = this.form.controls.address;
       address.setValidators(orderType === 'delivery' ? ADDRESS_VALIDATORS : null);
@@ -148,12 +145,10 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     const customer: CustomerDetails = this.form.getRawValue();
     this.orders.placeOrder(customer, this.cart.items);
 
-    // Clear the cart only once we've left the page, so it never flashes an "empty basket" state.
     this.router.navigate(['/confirmation'], { replaceUrl: true }).then((navigated) => {
       if (navigated) {
         this.cart.clear();
       } else {
-        // Async callback, outside any template event: OnPush needs telling to re-enable the button.
         this.placing = false;
         this.cdr.markForCheck();
       }

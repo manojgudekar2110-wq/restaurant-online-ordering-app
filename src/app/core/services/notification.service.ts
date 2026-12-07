@@ -2,7 +2,6 @@ import { Injectable, inject } from '@angular/core';
 import { MessageService } from 'primeng/api';
 import { Food } from '../models/food.model';
 
-/** Key of the single app-wide <p-toast> rendered in the app shell. */
 export const APP_TOAST_KEY = 'app';
 
 export interface ToastAction {
@@ -10,7 +9,6 @@ export interface ToastAction {
   run: () => void;
 }
 
-/** App-level notifications built on PrimeNG's MessageService. */
 @Injectable({ providedIn: 'root' })
 export class NotificationService {
   private readonly messages = inject(MessageService);
@@ -39,7 +37,6 @@ export class NotificationService {
   }
 
   private show(severity: string, summary: string, detail: string, action: ToastAction | undefined, life: number): void {
-    // Replace the previous toast so rapid taps don't stack a column of messages on small screens.
     this.messages.clear(APP_TOAST_KEY);
     this.messages.add({ key: APP_TOAST_KEY, severity, summary, detail, life, data: { action } });
   }

@@ -1,15 +1,3 @@
-/**
- * Builds src/styles/vendor/primeng.css: the PrimeNG theme, PrimeNG core CSS and PrimeIcons,
- * reduced to the rules this app can actually use.
- *
- * The stock files style every PrimeNG component (~200 kB). We keep a rule only if every
- * `p-*` / `pi-*` class in its selector can appear in our DOM. A class can appear if it's
- * written in our templates/TypeScript, or in the code of a PrimeNG module we import
- * (transitively). Runs automatically before `npm start` / `npm run build*`, so adding a
- * PrimeNG component or icon needs no manual step.
- *
- * Usage: node scripts/build-vendor-css.js
- */
 const fs = require('fs');
 const path = require('path');
 const postcss = require('postcss');
@@ -33,11 +21,9 @@ function walk(dir, exts, files = []) {
   return files;
 }
 
-// 1. Class names our own code can produce.
 const appFiles = walk(path.join(ROOT, 'src/app'), ['.ts', '.html']);
 const appCode = appFiles.map((file) => fs.readFileSync(file, 'utf8')).join('\n');
 
-// 2. PrimeNG entry points we import, plus everything they import.
 const modules = new Set();
 const queue = [...appCode.matchAll(/from '(primeng\/[\w-]+)'/g)].map((m) => m[1]);
 let vendorCode = '';
@@ -47,7 +33,6 @@ while (queue.length) {
   modules.add(name);
   const file = path.join(NM, 'primeng/fesm2020', `${name.replace('/', '-')}.mjs`);
   let code = fs.readFileSync(file, 'utf8');
-  // primeng/api's PrimeIcons table lists every icon; count an entry only if our code uses it.
   code = code.replace(/PrimeIcons\.(\w+) = '([^']*)';/g, (_, key, value) =>
     new RegExp(`PrimeIcons\\.${key}\\b`).test(appCode) ? value : '',
   );
@@ -56,7 +41,6 @@ while (queue.length) {
 }
 
 const used = new Set([...(appCode + vendorCode).matchAll(CLASS)].map((m) => m[0]));
-// Tokens ending in "-" come from string concatenation, e.g. 'p-toast-message-' + severity.
 const prefixes = [...used].filter((name) => name.endsWith('-'));
 const isUsed = (name) => used.has(name) || prefixes.some((prefix) => name.startsWith(prefix));
 
@@ -65,7 +49,6 @@ function keepSelector(selector) {
   return classes.every(isUsed);
 }
 
-// 3. Filter each stylesheet.
 let kept = 0;
 let dropped = 0;
 const parts = SOURCES.map((source) => {
@@ -88,8 +71,6 @@ const parts = SOURCES.map((source) => {
   });
   root.walkComments((comment) => comment.remove());
 
-  // Font URLs: rewrite relative to the output file, and keep only modern formats
-  // (browsers download just the first format they support anyway).
   root.walkAtRules('font-face', (fontFace) => {
     const decls = [];
     fontFace.walkDecls('src', (decl) => decls.push(decl));

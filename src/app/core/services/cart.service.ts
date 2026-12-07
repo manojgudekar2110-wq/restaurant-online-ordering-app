@@ -6,13 +6,11 @@ import { PRICING, calculateTotals } from '../utils/pricing';
 import { FoodService } from './food.service';
 import { StorageService } from './storage.service';
 
-/** Only ids and quantities are persisted, so prices/names always come from the current menu. */
 interface StoredCartLine {
   id: number;
   quantity: number;
 }
 
-/** Shape written by the first version of the app ({ food, quantity }); still accepted when restoring. */
 interface LegacyCartLine {
   food?: { id?: number };
   quantity?: number;
@@ -29,7 +27,6 @@ export class CartService {
   readonly items$: Observable<CartItem[]>;
   readonly totals$: Observable<OrderTotals>;
   readonly itemCount$: Observable<number>;
-  /** Quantity in the cart keyed by food id; handy for menu cards. */
   readonly quantities$: Observable<Record<number, number>>;
 
   constructor() {
@@ -42,7 +39,6 @@ export class CartService {
       shareReplay({ bufferSize: 1, refCount: true }),
     );
 
-    // Keep several open tabs/windows of the app in sync.
     fromEvent<StorageEvent>(window, 'storage')
       .pipe(filter((event) => event.key === STORAGE_KEY))
       .subscribe(() => this.itemsSubject.next(this.restore()));
@@ -84,7 +80,6 @@ export class CartService {
     this.save([]);
   }
 
-  /** Sets an absolute quantity (clamped to the allowed range); 0 removes the line. Never mutates existing state. */
   setQuantity(food: Food, quantity: number): void {
     const next = Math.min(Math.max(0, Math.floor(quantity)), PRICING.maxQuantityPerItem);
     const exists = this.items.some((item) => item.food.id === food.id);
@@ -115,7 +110,6 @@ export class CartService {
       const id = 'id' in line ? line.id : line.food?.id;
       const food = typeof id === 'number' ? this.foodService.getById(id) : undefined;
       const quantity = Math.min(Math.floor(Number(line.quantity) || 0), PRICING.maxQuantityPerItem);
-      // Skip dishes no longer on the menu, invalid quantities and duplicate lines.
       if (food && quantity > 0 && !seen.has(food.id)) {
         seen.add(food.id);
         items.push({ food, quantity });

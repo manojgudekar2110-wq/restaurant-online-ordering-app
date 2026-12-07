@@ -1,22 +1,14 @@
-/*
- * Global styles: design tokens, base elements, layout utilities and the PrimeNG theme skin.
- * Written mobile-first: base rules target phones; `up(sm|md|lg)` layers on larger screens.
- * Page/component specific styles live next to their components.
- */
 @use 'mixins' as *;
 
-/* ================= Design tokens ================= */
 :root {
-  /* Brand */
-  --cb-primary: #f45b35;        // accents, icons, highlights
-  --cb-action: #cc3713;         // buttons & orange text (WCAG AA on white, cream and the soft tint)
+  --cb-primary: #f45b35;
+  --cb-action: #cc3713;
   --cb-action-hover: #bb3210;
   --cb-action-active: #a32b0d;
   --cb-primary-soft: #fff0eb;
   --cb-warm: #fff6f1;
   --cb-cream: #fffaf5;
 
-  /* Neutrals & status */
   --cb-ink: #25221f;
   --cb-muted: #6b645d;
   --cb-line: #eee7df;
@@ -25,7 +17,6 @@
   --cb-green: #1f7a45;
   --cb-red: #c0392b;
 
-  /* Shape & depth */
   --cb-radius-sm: 10px;
   --cb-radius-md: 14px;
   --cb-radius-lg: 18px;
@@ -34,11 +25,9 @@
   --cb-shadow-lg: 0 18px 45px rgba(54, 39, 25, 0.14);
   --cb-focus-ring: 0 0 0 3px rgba(244, 91, 53, 0.35);
 
-  /* Type */
   --cb-font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --cb-font-heading: 'Manrope', var(--cb-font-body);
 
-  /* Layout */
   --cb-gutter: 16px;
   --cb-header-h: 60px;
   --cb-bottom-nav-h: 64px;
@@ -46,7 +35,6 @@
   --cb-checkout-bar-h: 76px;
   --cb-safe-bottom: env(safe-area-inset-bottom, 0px);
 
-  /* PrimeNG theme variables */
   --primary-color: var(--cb-action);
   --primary-color-text: #ffffff;
   --font-family: var(--cb-font-body);
@@ -74,7 +62,6 @@
   }
 }
 
-/* ================= Base ================= */
 *,
 *::before,
 *::after {
@@ -95,7 +82,6 @@ body {
   font-size: 1rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  // Leave room for the fixed bottom tab bar on phones/tablets.
   padding-bottom: calc(var(--cb-bottom-nav-h) + var(--cb-safe-bottom));
 }
 
@@ -134,7 +120,7 @@ button,
 a,
 [role='button'] {
   -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation; // no double-tap zoom delay
+  touch-action: manipulation;
 }
 
 button {
@@ -156,7 +142,6 @@ button {
   }
 }
 
-/* ================= Layout utilities ================= */
 .container {
   width: 100%;
   max-width: 1180px;
@@ -320,7 +305,6 @@ button {
   }
 }
 
-/* ================= PrimeNG skin (Lara base re-coloured to the brand) ================= */
 .p-component {
   font-family: var(--cb-font-body);
 }
@@ -472,7 +456,6 @@ a.p-button {
   box-shadow: var(--cb-focus-ring);
 }
 
-/* App toast: compact dark snackbar with an optional action. */
 .app-toast {
   max-width: calc(100vw - 24px);
 

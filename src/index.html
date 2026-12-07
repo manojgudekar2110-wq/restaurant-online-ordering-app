@@ -9,7 +9,6 @@
   <meta name="theme-color" content="#f45b35">
   <meta name="color-scheme" content="light">
 
-  <!-- PWA / installability -->
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -19,13 +18,10 @@
   <meta name="apple-mobile-web-app-title" content="CraveBite">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-  <!-- Start these downloads in parallel with the app's scripts instead of after them. -->
   <link rel="preload" href="assets/data/menu.json" as="fetch" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script>
-    // Home page LCP: fetch the hero photo before Angular boots. Must match HERO_IMAGE in
-    // home.component.ts and sizedImage() in image.pipes.ts, so the <img> reuses this download.
     (function () {
       if (location.pathname !== '/') return;
       var url = 'https://images.unsplash.com/photo-1513104890138-7c749659a591';
@@ -48,8 +44,6 @@
     })();
   </script>
 
-  <!-- Fonts (crossorigin so the service worker can cache them for offline use).
-       Production builds inline this CSS, so only fonts.gstatic.com is contacted at runtime. -->
   <link rel="stylesheet" crossorigin
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
 </head>

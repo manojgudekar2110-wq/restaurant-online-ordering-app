@@ -4,7 +4,6 @@
 <ng-container *ngIf="vm$ | async as vm">
   <section class="container checkout" *ngIf="vm.items.length; else emptyCheckout">
     <form id="checkout-form" class="checkout__form" [formGroup]="form" (ngSubmit)="placeOrder()" novalidate>
-      <!-- Step 1: customer -->
       <div class="panel step" role="group" aria-labelledby="step-details">
         <div class="step__title">
           <span class="step__number" aria-hidden="true">1</span>
@@ -51,7 +50,6 @@
         </div>
       </div>
 
-      <!-- Step 2: delivery or pickup -->
       <div class="panel step" role="group" aria-labelledby="step-fulfilment">
         <div class="step__title">
           <span class="step__number" aria-hidden="true">2</span>
@@ -103,7 +101,6 @@
       </div>
     </form>
 
-    <!-- Step 3: review & place -->
     <aside class="panel checkout__summary" aria-labelledby="step-review">
       <div class="step__title">
         <span class="step__number" aria-hidden="true">3</span>

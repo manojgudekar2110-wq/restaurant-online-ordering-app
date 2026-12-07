@@ -1,6 +1,5 @@
 import { CartItem, OrderTotals, OrderType } from '../models/cart.model';
 
-/** Single source of truth for every price rule used in the app. */
 export const PRICING = {
   freeDeliveryThreshold: 499,
   deliveryFee: 39,
@@ -23,7 +22,6 @@ export function calculateTotals(items: readonly CartItem[], orderType: OrderType
   return { itemCount, subtotal, deliveryFee, tax, total: subtotal + deliveryFee + tax };
 }
 
-/** How much more the customer needs to add to unlock free delivery (0 when already unlocked). */
 export function amountToFreeDelivery(subtotal: number): number {
   return Math.max(0, PRICING.freeDeliveryThreshold - subtotal);
 }

@@ -23,8 +23,6 @@
     </div>
 
     <div class="hero__visual">
-      <!-- Art-directed: a wide crop for the phone/tablet banner, a near-square one for the desktop hero.
-           index.html preloads these exact URLs, so keep both in sync (see HERO in home.component.ts). -->
       <picture>
         <source media="(min-width: 1024px)" [sizes]="hero.desktop.sizes"
           [srcset]="hero.url | imgSrcset: hero.desktop.widths : hero.desktop.aspect" />

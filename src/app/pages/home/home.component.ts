@@ -14,10 +14,6 @@ import { ImgFallbackDirective } from '@shared/directives/img-fallback.directive'
 import { ImageSizePipe, ImageSrcsetPipe } from '@shared/pipes/image.pipes';
 import { PricePipe } from '@shared/pipes/price.pipe';
 
-/**
- * The home page's LCP image. `src/index.html` preloads the same URLs before the app boots,
- * so if you change anything here, change the preload script there too.
- */
 export const HERO_IMAGE = {
   url: 'https://images.unsplash.com/photo-1513104890138-7c749659a591',
   mobile: { widths: [480, 720, 960, 1200], aspect: 0.45, sizes: 'calc(100vw - 32px)' },

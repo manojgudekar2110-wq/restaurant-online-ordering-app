@@ -40,30 +40,17 @@ interface MenuFilters {
 }
 
 interface MenuViewModel extends MenuFilters {
-  /** Number of dishes matching the filters. */
   total: number;
-  /** The dishes rendered so far (the list grows as the user scrolls). */
   visible: readonly Food[];
   hasMore: boolean;
 }
 
-/** Rating filter chips ("4.5+", "4.8+"). Dish ratings in this menu sit between 4.6 and 4.9. */
 export const RATING_FILTERS: readonly number[] = [4.5, 4.8];
 
-/** Dishes rendered per batch. Divisible by 1, 2 and 3 so grid rows stay complete. */
 export const MENU_PAGE_SIZE = 24;
 
-/**
- * How many dishes were rendered for each filter combination. Restoring it when the user comes
- * back to the menu (for example, Back from the cart) means the list is long enough for the
- * scroll position to be restored. Lives for the app session only.
- */
 const renderedCount = new Map<string, number>();
 
-/**
- * Menu browsing. Filters live in the URL (`?search=…&category=…&diet=veg&rating=4.5`) so they
- * survive refresh, work with the back button and can be linked to from the home page.
- */
 @Component({
   selector: 'app-menu',
   standalone: true,
@@ -99,7 +86,6 @@ export class MenuComponent implements OnInit, OnDestroy {
   readonly categories: Category[] = [{ name: ALL_CATEGORIES, emoji: '🍽️' }, ...this.foods.categories];
   readonly searchControl = new FormControl('', { nonNullable: true });
   readonly quantities$ = this.cart.quantities$;
-  /** The menu couldn't be downloaded (e.g. first visit while offline). */
   readonly menuUnavailable = this.foods.loadFailed;
 
   private readonly filters$: Observable<MenuFilters> = this.route.queryParamMap.pipe(
@@ -122,10 +108,6 @@ export class MenuComponent implements OnInit, OnDestroy {
 
   private readonly showMore$ = new Subject<void>();
 
-  /**
-   * Large menus are rendered in batches: filtering is cheap (indexed), but creating thousands of
-   * cards at once is not. A new batch is added as the end of the list comes into view.
-   */
   readonly vm$: Observable<MenuViewModel> = this.filters$.pipe(
     switchMap((filters) => {
       const foods = this.foods.filter(filters);
@@ -151,7 +133,6 @@ export class MenuComponent implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();
 
   ngOnInit(): void {
-    // URL -> input (e.g. arriving from the home page search).
     this.filters$.pipe(takeUntil(this.destroy$)).subscribe(({ term }) => {
       this.currentTerm = term;
       if (this.searchControl.value.trim() !== term) {
@@ -159,11 +140,8 @@ export class MenuComponent implements OnInit, OnDestroy {
       }
     });
 
-    // New filters while scrolled down a long list: show the start of the new results instead of
-    // leaving the user somewhere past their end.
     this.filters$.pipe(skip(1), takeUntil(this.destroy$)).subscribe(() => this.scrollToResults());
 
-    // Input -> URL, debounced so we don't navigate on every keystroke.
     this.searchControl.valueChanges
       .pipe(
         debounceTime(250),
@@ -196,7 +174,6 @@ export class MenuComponent implements OnInit, OnDestroy {
     this.updateFilters({ search: null });
   }
 
-  /** Veg and non-veg are mutually exclusive; tapping the active one turns it off. */
   toggleDiet(current: Diet | null, diet: Diet): void {
     this.updateFilters({ diet: current === diet ? null : diet });
   }

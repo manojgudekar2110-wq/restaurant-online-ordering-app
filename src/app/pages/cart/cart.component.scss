@@ -4,7 +4,6 @@
   display: grid;
   gap: 16px;
   padding-top: 16px;
-  // room for the fixed checkout bar on phones
   padding-bottom: calc(var(--cb-checkout-bar-h) + 24px);
 }
 
@@ -131,7 +130,7 @@
 }
 
 .cart__cta {
-  display: none; // phones use the fixed checkout bar
+  display: none;
 }
 
 .checkout-bar {
@@ -170,7 +169,6 @@
   }
 }
 
-/* Tablet & desktop: line items in one row, summary in a sticky side column. */
 @include up(md) {
   .cart {
     grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.9fr);

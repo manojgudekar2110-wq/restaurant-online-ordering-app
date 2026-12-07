@@ -2,13 +2,11 @@ import { Injectable, inject } from '@angular/core';
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
 import { BehaviorSubject, EMPTY, Observable, filter, fromEvent, map, merge, of, shareReplay } from 'rxjs';
 
-/** Chromium's install prompt event (not yet in TypeScript's DOM typings). */
 interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
-/** PWA concerns in one place: install prompt, update notifications and connectivity. */
 @Injectable({ providedIn: 'root' })
 export class PwaService {
   private readonly swUpdate = inject(SwUpdate);
@@ -23,7 +21,6 @@ export class PwaService {
     fromEvent(window, 'offline').pipe(map(() => false)),
   ).pipe(shareReplay({ bufferSize: 1, refCount: true }));
 
-  /** Emits once a new app version has been downloaded and is ready to activate. */
   readonly updateReady$: Observable<VersionReadyEvent> = this.swUpdate.isEnabled
     ? this.swUpdate.versionUpdates.pipe(filter((event): event is VersionReadyEvent => event.type === 'VERSION_READY'))
     : EMPTY;

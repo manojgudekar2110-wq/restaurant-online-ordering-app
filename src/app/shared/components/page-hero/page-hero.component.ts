@@ -1,7 +1,6 @@
 import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
-/** Compact page title band used by the inner pages. */
 @Component({
   selector: 'app-page-hero',
   standalone: true,

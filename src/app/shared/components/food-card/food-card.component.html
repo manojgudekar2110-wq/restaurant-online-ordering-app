@@ -1,11 +1,8 @@
 <article class="card" [class.card--tile]="variant === 'tile'">
-  <!-- Mouse/touch shortcut to the details; keyboard and screen-reader users use the title button. -->
   <div class="card__media" (click)="open.emit(food)">
     <picture>
-      <!-- Phones show list rows with a small square thumbnail: fetch exactly that crop. -->
       <source *ngIf="variant === 'row'" media="(max-width: 599.98px)" sizes="112px"
         [srcset]="food.image | imgSrcset: thumbWidths : 1" />
-      <!-- [attr.loading] must come before [src]: Angular applies bindings in order. -->
       <img appImgFallback [attr.loading]="eager ? 'eager' : 'lazy'" decoding="async" crossorigin="anonymous"
         [sizes]="tileSizes" [srcset]="food.image | imgSrcset: tileWidths : tileAspect"
         [src]="food.image | imgSize: 400 : tileAspect" [alt]="food.name" width="400" height="300" />

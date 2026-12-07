@@ -20,12 +20,6 @@ import { VegMarkComponent } from '../veg-mark/veg-mark.component';
 const ITEM_PARAM = 'item';
 const MOBILE_QUERY = '(max-width: 599.98px)';
 
-/**
- * Food item details, shown as a bottom sheet on phones and a centred dialog on larger screens.
- *
- * The open item lives in the URL (`?item=<id>`), so details can be deep-linked and the
- * phone's back button/gesture closes the sheet instead of leaving the page.
- */
 @Component({
   selector: 'app-food-detail-dialog',
   standalone: true,
@@ -58,13 +52,11 @@ export class FoodDetailDialogComponent implements OnInit, OnDestroy {
   private readonly notify = inject(NotificationService);
   private readonly cdr = inject(ChangeDetectorRef);
 
-  /** Kept after closing so the content doesn't vanish during the hide animation. */
   food: Food | null = null;
   visible = false;
   position: 'bottom' | 'center' = 'center';
 
   readonly quantities$ = this.cart.quantities$;
-  /** The photo is shown at 16:10. */
   readonly imageAspect = 0.625;
   readonly imageWidths = [480, 720, 960, 1120] as const;
 
@@ -109,8 +101,6 @@ export class FoodDetailDialogComponent implements OnInit, OnDestroy {
     if (!this.visible) return;
     this.visible = false;
 
-    // Opened from within the app: step back so history stays clean.
-    // Opened from a deep link: just drop the param.
     const state = this.location.getState() as { foodDetail?: boolean } | null;
     if (state?.foodDetail) {
       this.location.back();

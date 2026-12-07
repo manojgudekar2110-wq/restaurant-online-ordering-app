@@ -1,13 +1,12 @@
 @use 'mixins' as *;
 
-/* ================= Header ================= */
 .header {
   position: sticky;
   top: 0;
   z-index: 30;
   height: var(--cb-header-h);
   border-bottom: 1px solid var(--cb-line);
-  background: #fff; // solid: a backdrop blur here would be re-rendered on every scroll frame
+  background: #fff;
 }
 
 .header__inner {
@@ -85,12 +84,12 @@
   padding: 0 10px;
 
   ::ng-deep .p-button-label {
-    display: none; // icon-only on phones
+    display: none;
   }
 }
 
 .cart-btn {
-  display: none; // phones use the tab bar
+  display: none;
   align-items: center;
   gap: 10px;
   min-height: 44px;
@@ -134,7 +133,6 @@
   }
 }
 
-/* ================= Offline banner ================= */
 .offline {
   position: sticky;
   top: var(--cb-header-h);
@@ -150,7 +148,6 @@
   }
 }
 
-/* ================= Main ================= */
 main {
   min-height: calc(100vh - var(--cb-header-h));
 
@@ -159,7 +156,6 @@ main {
   }
 }
 
-/* ================= Footer ================= */
 .footer {
   padding: 32px 0 0;
   background: var(--cb-ink);
@@ -207,7 +203,6 @@ main {
   color: #fff;
 }
 
-/* ================= Floating cart bar (phones/tablets) ================= */
 .cart-bar {
   position: fixed;
   left: 12px;
@@ -254,7 +249,6 @@ main {
   font-weight: 800;
 }
 
-/* ================= Bottom tab bar (phones/tablets) ================= */
 .tabbar {
   position: fixed;
   left: 0;
@@ -304,7 +298,6 @@ main {
   }
 }
 
-/* ================= ≥ 768px: tablet landscape / desktop chrome ================= */
 @include up(md) {
   .brand {
     font-size: 1.6rem;
@@ -374,7 +367,6 @@ main {
   }
 }
 
-/* Footer columns: 2-up on tablets, 4-up on desktop. */
 @include up(sm) {
   .footer__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

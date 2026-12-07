@@ -3,8 +3,6 @@
 
 <ng-container *ngIf="{ vm: vm$ | async, qty: quantities$ | async } as state">
   <ng-container *ngIf="state.vm as vm">
-    <!-- Pinned under the header while scrolling the list. On phones the search row slides up under the
-         header and only the quick filters and categories stay visible (more room for dishes). -->
     <div class="toolbar">
       <div class="container toolbar__inner">
         <div class="toolbar__search" role="search">
@@ -66,7 +64,6 @@
         </li>
       </ul>
 
-      <!-- Loads the next batch automatically near the end of the list; the button covers keyboard users. -->
       <div class="menu__more" *ngIf="vm.hasMore" (appInViewport)="showMore()">
         <span>Showing {{ vm.visible.length }} of {{ vm.total }} dishes</span>
         <button pButton type="button" class="p-button-outlined" icon="pi pi-angle-down" label="Show more dishes"

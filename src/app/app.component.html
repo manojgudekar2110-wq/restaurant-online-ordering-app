@@ -71,7 +71,6 @@
     </div>
   </footer>
 
-  <!-- Phones/tablets: floating cart summary above the tab bar. -->
   <a *ngIf="showCartBar$ | async" routerLink="/cart" class="cart-bar">
     <span class="cart-bar__info">
       <b>{{ totals.itemCount }} {{ totals.itemCount === 1 ? 'item' : 'items' }}</b>
@@ -80,7 +79,6 @@
     <span class="cart-bar__cta">View cart <i class="pi pi-arrow-right" aria-hidden="true"></i></span>
   </a>
 
-  <!-- Phones/tablets: app-style bottom tab bar. -->
   <nav class="tabbar" aria-label="Main">
     <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="exactPath">
       <i class="pi pi-home" aria-hidden="true"></i><span>Home</span>

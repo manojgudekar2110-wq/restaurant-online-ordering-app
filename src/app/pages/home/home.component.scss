@@ -1,6 +1,5 @@
 @use 'mixins' as *;
 
-/* ================= Hero (phone first) ================= */
 .hero {
   padding: 20px 0 8px;
   background: linear-gradient(180deg, var(--cb-cream) 0%, #fff 100%);
@@ -58,9 +57,9 @@
   min-width: 0;
   height: 44px;
   border: 0;
-  outline: 0; // focus is shown on the whole .search box via :focus-within
+  outline: 0;
   background: transparent;
-  font-size: 1rem; // >= 16px: stops iOS Safari zooming on focus
+  font-size: 1rem;
 }
 
 .search__btn {
@@ -156,7 +155,6 @@
   display: none;
 }
 
-/* ================= Trust strip ================= */
 .trust {
   padding: 18px 0;
 }
@@ -204,7 +202,6 @@
   }
 }
 
-/* ================= Categories: swipeable row on phones ================= */
 .categories {
   display: grid;
   grid-auto-flow: column;
@@ -259,7 +256,6 @@
   font-weight: 700;
 }
 
-/* ================= Popular: swipeable carousel on phones ================= */
 .popular {
   display: grid;
   grid-auto-flow: column;
@@ -282,7 +278,6 @@
   }
 }
 
-/* ================= Promo ================= */
 .promo {
   position: relative;
   display: flex;
@@ -302,7 +297,7 @@
 
   h2 {
     margin: 10px 0 8px;
-    color: #fff; // global h1–h3 use the dark ink colour
+    color: #fff;
     font-size: 1.6rem;
     line-height: 1.15;
     letter-spacing: -0.03em;
@@ -323,7 +318,6 @@
   display: none;
 }
 
-/* ================= ≥ 600px: small tablets ================= */
 @include up(sm) {
   .hero__image {
     height: 280px;
@@ -406,7 +400,6 @@
   }
 }
 
-/* ================= ≥ 1024px: desktop ================= */
 @include up(lg) {
   .hero {
     padding: 64px 0 48px;

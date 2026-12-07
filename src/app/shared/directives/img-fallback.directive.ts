@@ -1,6 +1,5 @@
 import { Directive, ElementRef, HostListener, inject } from '@angular/core';
 
-/** Neutral plate illustration shown when a dish photo can't be loaded. */
 export const IMAGE_PLACEHOLDER =
   'data:image/svg+xml,' +
   encodeURIComponent(
@@ -12,10 +11,6 @@ export const IMAGE_PLACEHOLDER =
       '</svg>',
   );
 
-/**
- * Swaps a broken image (removed photo, CDN outage, offline before it was cached) for a placeholder
- * instead of showing the browser's broken-image icon. Works inside `<picture>` too.
- */
 @Directive({ selector: 'img[appImgFallback]', standalone: true })
 export class ImgFallbackDirective {
   private readonly host: ElementRef<HTMLImageElement> = inject(ElementRef);
@@ -24,7 +19,6 @@ export class ImgFallbackDirective {
   onError(): void {
     const img = this.host.nativeElement;
     if (img.src === IMAGE_PLACEHOLDER) return;
-    // <source> candidates would win over the <img> again, so drop them.
     img.parentElement?.querySelectorAll('source').forEach((source) => source.removeAttribute('srcset'));
     img.removeAttribute('srcset');
     img.src = IMAGE_PLACEHOLDER;

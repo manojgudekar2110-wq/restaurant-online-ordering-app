@@ -19,7 +19,6 @@ import { addRestaurantStructuredData } from '@core/utils/structured-data';
 import { RestaurantInfoComponent } from '@shared/components/restaurant-info/restaurant-info.component';
 import { PricePipe } from '@shared/pipes/price.pipe';
 
-/** Pages where the floating "View cart" bar is shown (phones/tablets). */
 const CART_BAR_PATHS = ['/', '/menu'];
 
 @Component({
@@ -55,7 +54,6 @@ export class AppComponent implements OnInit, OnDestroy {
   readonly fullAddress = RESTAURANT_FULL_ADDRESS;
   readonly mapsUrl = RESTAURANT_MAPS_URL;
   readonly year = new Date().getFullYear();
-  /** routerLinkActive options for "/" that ignore query params such as ?item=3. */
   readonly exactPath = { paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' } as const;
   readonly toastBreakpoints = { '599.98px': { width: 'calc(100vw - 24px)', left: '12px', right: '12px', transform: 'none' } };
 
@@ -99,10 +97,6 @@ export class AppComponent implements OnInit, OnDestroy {
     action.run();
   }
 
-  /**
-   * Back/forward restores the previous position; moving to a different page scrolls to top;
-   * query-param-only changes (menu filters, opening a dish) keep the current position.
-   */
   private handleScrollRestoration(): void {
     this.router.events
       .pipe(
@@ -114,7 +108,6 @@ export class AppComponent implements OnInit, OnDestroy {
         const position = event.position ?? (path !== this.lastPath ? ([0, 0] as [number, number]) : null);
         this.lastPath = path;
         if (!position) return;
-        // Wait until the new page has rendered; scrolling earlier gets clamped to the old, shorter page.
         this.zone.onStable.pipe(take(1)).subscribe(() => {
           const view = this.document.defaultView;
           if (view) scrollInstantly(view, position[1], position[0]);
