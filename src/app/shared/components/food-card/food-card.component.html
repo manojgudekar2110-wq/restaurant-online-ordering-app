@@ -1,0 +1,49 @@
+<article class="card" [class.card--tile]="variant === 'tile'">
+  <!-- Mouse/touch shortcut to the details; keyboard and screen-reader users use the title button. -->
+  <div class="card__media" (click)="open.emit(food)">
+    <picture>
+      <!-- Phones show list rows with a small square thumbnail: fetch exactly that crop. -->
+      <source *ngIf="variant === 'row'" media="(max-width: 599.98px)" sizes="112px"
+        [srcset]="food.image | imgSrcset: thumbWidths : 1" />
+      <!-- [attr.loading] must come before [src]: Angular applies bindings in order. -->
+      <img appImgFallback [attr.loading]="eager ? 'eager' : 'lazy'" decoding="async" crossorigin="anonymous"
+        [sizes]="tileSizes" [srcset]="food.image | imgSrcset: tileWidths : tileAspect"
+        [src]="food.image | imgSize: 400 : tileAspect" [alt]="food.name" width="400" height="300" />
+    </picture>
+    <p-tag *ngIf="food.isPopular" value="Bestseller" styleClass="card__tag"></p-tag>
+  </div>
+
+  <div class="card__body">
+    <div class="card__badges">
+      <app-veg-mark [isVeg]="food.isVeg"></app-veg-mark>
+      <span class="card__spicy" *ngIf="food.isSpicy">🌶️ Spicy</span>
+    </div>
+
+    <h3 class="card__title">
+      <button type="button" (click)="open.emit(food)" [attr.aria-label]="'View details of ' + food.name">
+        {{ food.name }}
+      </button>
+    </h3>
+
+    <div class="card__meta">
+      <span class="card__rating">
+        <i class="pi pi-star-fill" aria-hidden="true"></i> {{ food.rating }}
+        <span class="card__reviews">({{ food.ratingCount | compactCount }}<span class="visually-hidden"> reviews</span>)</span>
+      </span>
+      <span aria-hidden="true">·</span>
+      <span><i class="pi pi-clock" aria-hidden="true"></i> {{ food.prepTime }}</span>
+    </div>
+
+    <p class="card__desc">{{ food.description }}</p>
+
+    <div class="card__footer">
+      <span class="card__price">{{ food.price | price }}</span>
+      <app-quantity-stepper *ngIf="quantity > 0; else addButton" [quantity]="quantity" [itemName]="food.name"
+        (increase)="increase.emit(food)" (decrease)="decrease.emit(food)"></app-quantity-stepper>
+      <ng-template #addButton>
+        <button pButton type="button" class="card__add p-button-outlined" icon="pi pi-plus" label="Add"
+          [attr.aria-label]="'Add ' + food.name + ' to cart'" (click)="add.emit(food)"></button>
+      </ng-template>
+    </div>
+  </div>
+</article>

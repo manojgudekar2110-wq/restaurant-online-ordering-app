@@ -1,0 +1,50 @@
+<p-dialog [visible]="visible" (visibleChange)="$event || close()" [header]="food?.name ?? ''" [modal]="true"
+  [dismissableMask]="true" [draggable]="false" [resizable]="false" [blockScroll]="true" [closeOnEscape]="true"
+  [position]="position" styleClass="food-sheet" maskStyleClass="food-sheet-mask" closeAriaLabel="Close details"
+  [transitionOptions]="'220ms cubic-bezier(0.32, 0.72, 0, 1)'">
+  <ng-container *ngIf="food as item">
+    <div class="detail__image">
+      <img appImgFallback sizes="(min-width: 600px) 560px, calc(100vw - 32px)" decoding="async" crossorigin="anonymous"
+        [srcset]="item.image | imgSrcset: imageWidths : imageAspect" [src]="item.image | imgSize: 720 : imageAspect"
+        [alt]="item.name" width="800" height="500" />
+      <p-tag *ngIf="item.isPopular" value="Bestseller" styleClass="detail__tag"></p-tag>
+    </div>
+
+    <div class="detail__badges">
+      <app-veg-mark [isVeg]="item.isVeg"></app-veg-mark>
+      <span>{{ item.isVeg ? 'Vegetarian' : 'Non-vegetarian' }}</span>
+      <span class="detail__spicy" *ngIf="item.isSpicy">🌶️ Spicy</span>
+      <span class="detail__category">{{ item.category }}</span>
+    </div>
+
+    <p class="detail__description">{{ item.description }}</p>
+
+    <ul class="detail__facts" aria-label="Dish facts">
+      <li><i class="pi pi-star-fill" aria-hidden="true"></i><b>{{ item.rating }}</b><small>{{ item.ratingCount | number }} {{ item.ratingCount === 1 ? 'review' : 'reviews' }}</small></li>
+      <li><i class="pi pi-clock" aria-hidden="true"></i><b>{{ item.prepTime }}</b><small>Prep time</small></li>
+      <li><i class="pi pi-bolt" aria-hidden="true"></i><b>{{ item.calories }}</b><small>kcal</small></li>
+    </ul>
+
+    <h3 class="detail__subtitle">What's inside</h3>
+    <div class="detail__ingredients">
+      <p-chip *ngFor="let ingredient of item.ingredients" [label]="ingredient"></p-chip>
+    </div>
+  </ng-container>
+
+  <ng-template pTemplate="footer">
+    <div class="detail__footer" *ngIf="food as item">
+      <div class="detail__price">
+        <small>Price</small>
+        <b>{{ item.price | price }}</b>
+      </div>
+      <ng-container *ngIf="(quantities$ | async)?.[item.id] as quantity; else addButton">
+        <app-quantity-stepper size="lg" [quantity]="quantity" [itemName]="item.name" (increase)="increase(item)"
+          (decrease)="decrease(item)"></app-quantity-stepper>
+      </ng-container>
+      <ng-template #addButton>
+        <button pButton type="button" class="detail__add" icon="pi pi-shopping-bag" label="Add to cart"
+          (click)="add(item)"></button>
+      </ng-template>
+    </div>
+  </ng-template>
+</p-dialog>

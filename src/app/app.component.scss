@@ -1,0 +1,389 @@
+@use 'mixins' as *;
+
+/* ================= Header ================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--cb-header-h);
+  border-bottom: 1px solid var(--cb-line);
+  background: #fff; // solid: a backdrop blur here would be re-rendered on every scroll frame
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 100%;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--cb-font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  color: var(--cb-ink);
+
+  > span:last-child {
+    color: var(--cb-primary);
+  }
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-right: 8px;
+  border-radius: 10px;
+  background: var(--cb-primary);
+  color: #fff;
+  font-size: 0.85rem;
+  letter-spacing: 0;
+}
+
+.header__nav {
+  display: none;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.location {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 99px;
+  background: var(--cb-cream);
+  min-height: 36px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color 0.15s;
+
+  i {
+    color: var(--cb-primary);
+  }
+
+  &:hover {
+    background: var(--cb-primary-soft);
+  }
+}
+
+.location__full {
+  display: none;
+}
+
+.install {
+  min-height: 40px;
+  padding: 0 10px;
+
+  ::ng-deep .p-button-label {
+    display: none; // icon-only on phones
+  }
+}
+
+.cart-btn {
+  display: none; // phones use the tab bar
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--cb-line);
+  border-radius: var(--cb-radius-md);
+  font-weight: 700;
+  transition: border-color 0.15s;
+
+  &:hover,
+  &.active {
+    border-color: var(--cb-primary);
+  }
+}
+
+.cart-btn__icon,
+.tabbar__icon {
+  position: relative;
+  display: inline-flex;
+  font-size: 1.15rem;
+
+  i {
+    color: var(--cb-primary);
+    font-size: inherit;
+  }
+
+  .count-badge {
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 4px;
+    border-radius: 10px;
+    background: var(--cb-action);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.25rem;
+    text-align: center;
+  }
+}
+
+/* ================= Offline banner ================= */
+.offline {
+  position: sticky;
+  top: var(--cb-header-h);
+  z-index: 29;
+  padding: 8px var(--cb-gutter);
+  background: var(--cb-ink);
+  color: #fff;
+  font-size: 0.875rem;
+  text-align: center;
+
+  i {
+    margin-right: 6px;
+  }
+}
+
+/* ================= Main ================= */
+main {
+  min-height: calc(100vh - var(--cb-header-h));
+
+  &.has-cart-bar {
+    padding-bottom: calc(var(--cb-cart-bar-h) + 12px);
+  }
+}
+
+/* ================= Footer ================= */
+.footer {
+  padding: 32px 0 0;
+  background: var(--cb-ink);
+  color: #fff;
+}
+
+.footer__grid {
+  display: grid;
+  gap: 28px;
+}
+
+.footer__brand p {
+  margin: 8px 0 0;
+  color: #d6cec7;
+  font-size: 0.95rem;
+}
+
+.footer__muted {
+  font-size: 0.875rem !important;
+  color: #a99f97 !important;
+}
+
+.footer__col h2 {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer__bottom {
+  margin-top: 28px;
+  padding-top: 18px;
+  padding-bottom: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+  small {
+    color: #a99f97;
+    font-size: 0.8rem;
+  }
+}
+
+.brand--light {
+  color: #fff;
+}
+
+/* ================= Floating cart bar (phones/tablets) ================= */
+.cart-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(var(--cb-bottom-nav-h) + var(--cb-safe-bottom) + 10px);
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--cb-cart-bar-h);
+  padding: 0 18px;
+  border-radius: var(--cb-radius-lg);
+  background: var(--cb-action);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(214, 60, 23, 0.35);
+  animation: slide-up 0.25s ease-out;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.cart-bar__info {
+  display: flex;
+  flex-direction: column;
+
+  b {
+    font-size: 0.95rem;
+  }
+
+  span {
+    font-size: 0.8rem;
+    opacity: 0.9;
+  }
+}
+
+.cart-bar__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+}
+
+/* ================= Bottom tab bar (phones/tablets) ================= */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: calc(var(--cb-bottom-nav-h) + var(--cb-safe-bottom));
+  padding-bottom: var(--cb-safe-bottom);
+  border-top: 1px solid var(--cb-line);
+  background: #fff;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.04);
+
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--cb-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+
+    > i,
+    .tabbar__icon {
+      font-size: 1.2rem;
+    }
+
+    &.active {
+      color: var(--cb-action);
+
+      i {
+        color: var(--cb-action);
+      }
+    }
+  }
+}
+
+.tabbar__icon i {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-bar {
+    animation: none;
+  }
+}
+
+/* ================= ≥ 768px: tablet landscape / desktop chrome ================= */
+@include up(md) {
+  .brand {
+    font-size: 1.6rem;
+  }
+
+  .header__nav {
+    display: flex;
+    gap: 28px;
+    margin-right: auto;
+    margin-left: 40px;
+
+    a {
+      position: relative;
+      padding: 8px 0;
+      font-weight: 600;
+      color: var(--cb-muted);
+
+      &:hover,
+      &.active {
+        color: var(--cb-action);
+      }
+
+      &.active::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--cb-primary);
+      }
+    }
+  }
+
+  .header__actions {
+    gap: 12px;
+  }
+
+  .install ::ng-deep .p-button-label {
+    display: inline;
+  }
+
+  .cart-btn {
+    display: inline-flex;
+  }
+
+  .location__short {
+    display: none;
+  }
+
+  .location__full {
+    display: inline;
+  }
+
+  .footer {
+    padding-top: 48px;
+  }
+
+  .cart-bar,
+  .tabbar {
+    display: none;
+  }
+
+  main.has-cart-bar {
+    padding-bottom: 0;
+  }
+}
+
+/* Footer columns: 2-up on tablets, 4-up on desktop. */
+@include up(sm) {
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 40px;
+  }
+}
+
+@include up(lg) {
+  .footer__grid {
+    grid-template-columns: 1.2fr 1.3fr 1fr 1fr;
+  }
+}

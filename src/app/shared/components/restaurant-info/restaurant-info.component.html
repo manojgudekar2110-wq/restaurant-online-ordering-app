@@ -1,0 +1,38 @@
+<address class="info" [class.info--dark]="theme === 'dark'">
+  <div class="info__row" *ngIf="has('address')">
+    <i class="pi pi-map-marker" aria-hidden="true"></i>
+    <div class="info__address">
+      <b>{{ restaurant.kitchenName }}</b>
+      <span *ngFor="let line of addressLines">{{ line }}</span>
+      <small *ngIf="has('landmark')" class="info__landmark">Landmark: {{ restaurant.address.landmark }}</small>
+    </div>
+  </div>
+
+  <ng-container *ngIf="has('contact')">
+    <div class="info__row">
+      <i class="pi pi-phone" aria-hidden="true"></i>
+      <a [href]="restaurant.phoneHref" [attr.aria-label]="'Call ' + restaurant.kitchenName + ' on ' + restaurant.phone">
+        {{ restaurant.phone }}
+      </a>
+    </div>
+    <div class="info__row">
+      <i class="pi pi-envelope" aria-hidden="true"></i>
+      <a [href]="'mailto:' + restaurant.email">{{ restaurant.email }}</a>
+    </div>
+  </ng-container>
+
+  <div class="info__row" *ngIf="has('hours')">
+    <i class="pi pi-clock" aria-hidden="true"></i>
+    <dl class="info__hours" aria-label="Opening hours">
+      <div *ngFor="let slot of restaurant.hours">
+        <dt>{{ slot.days }}</dt>
+        <dd>{{ slot.time }}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <a *ngIf="has('directions')" class="info__directions" [href]="mapsUrl" target="_blank" rel="noopener noreferrer">
+    <i class="pi pi-directions" aria-hidden="true"></i> Get directions
+    <span class="visually-hidden">(opens Google Maps in a new tab)</span>
+  </a>
+</address>

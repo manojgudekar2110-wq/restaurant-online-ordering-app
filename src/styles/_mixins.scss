@@ -1,0 +1,22 @@
+@use 'sass:map';
+
+// Mobile-first breakpoints: base styles target phones, these add rules for larger screens.
+$breakpoints: (
+  sm: 600px,  // large phones / small tablets
+  md: 768px,  // tablets
+  lg: 1024px, // desktops
+);
+
+/// Styles for the given breakpoint and up.
+@mixin up($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+/// Styles below the given breakpoint (use sparingly; prefer `up`).
+@mixin below($name) {
+  @media (max-width: (map.get($breakpoints, $name) - 0.02px)) {
+    @content;
+  }
+}

@@ -1,0 +1,120 @@
+<a class="skip-link" href="#main">Skip to content</a>
+
+<ng-container *ngIf="totals$ | async as totals">
+  <header class="header">
+    <div class="container header__inner">
+      <a routerLink="/" class="brand" aria-label="CraveBite home">
+        <span class="brand__mark" aria-hidden="true"><i class="pi pi-bolt"></i></span>crave<span>bite</span>
+      </a>
+
+      <nav class="header__nav" aria-label="Main">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="exactPath">Home</a>
+        <a routerLink="/menu" routerLinkActive="active">Menu</a>
+        <a routerLink="/confirmation" routerLinkActive="active">My order</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="location" [href]="mapsUrl" target="_blank" rel="noopener noreferrer" [title]="fullAddress"
+          [attr.aria-label]="'Restaurant location: ' + fullAddress + ' (opens Google Maps)'">
+          <i class="pi pi-map-marker" aria-hidden="true"></i>
+          <span class="location__short">{{ city }}</span>
+          <span class="location__full">{{ shortLocation }}</span>
+        </a>
+        <button *ngIf="canInstall$ | async" pButton type="button" class="p-button-text install" icon="pi pi-download"
+          label="Install" aria-label="Install the CraveBite app" (click)="install()"></button>
+        <a routerLink="/cart" class="cart-btn" routerLinkActive="active"
+          [attr.aria-label]="'Cart, ' + totals.itemCount + (totals.itemCount === 1 ? ' item' : ' items')">
+          <span class="cart-btn__icon">
+            <i class="pi pi-shopping-bag" aria-hidden="true"></i>
+            <span *ngIf="totals.itemCount" class="count-badge">{{ totals.itemCount }}</span>
+          </span>
+          <span class="cart-btn__label">{{ totals.itemCount ? (totals.total | price) : 'Cart' }}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="offline" *ngIf="(online$ | async) === false" role="status">
+    <i class="pi pi-wifi" aria-hidden="true"></i> You're offline. The menu and your cart still work.
+  </div>
+
+  <main id="main" [class.has-cart-bar]="showCartBar$ | async">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a routerLink="/" class="brand brand--light">crave<span>bite</span></a>
+        <p>Good food. Good mood. Every single time.</p>
+        <p class="footer__muted">Freshly cooked in {{ shortLocation }}, for delivery or pickup.</p>
+      </div>
+
+      <section class="footer__col" aria-labelledby="footer-visit">
+        <h2 id="footer-visit">Visit us</h2>
+        <app-restaurant-info theme="dark" [show]="['address', 'landmark', 'directions']"></app-restaurant-info>
+      </section>
+
+      <section class="footer__col" aria-labelledby="footer-contact">
+        <h2 id="footer-contact">Get in touch</h2>
+        <app-restaurant-info theme="dark" [show]="['contact']"></app-restaurant-info>
+      </section>
+
+      <section class="footer__col" aria-labelledby="footer-hours">
+        <h2 id="footer-hours">Opening hours</h2>
+        <app-restaurant-info theme="dark" [show]="['hours']"></app-restaurant-info>
+      </section>
+    </div>
+
+    <div class="container footer__bottom">
+      <small>© {{ year }} CraveBite · Demo app: orders are stored on this device and no payment is taken.</small>
+    </div>
+  </footer>
+
+  <!-- Phones/tablets: floating cart summary above the tab bar. -->
+  <a *ngIf="showCartBar$ | async" routerLink="/cart" class="cart-bar">
+    <span class="cart-bar__info">
+      <b>{{ totals.itemCount }} {{ totals.itemCount === 1 ? 'item' : 'items' }}</b>
+      <span>{{ totals.subtotal | price }} + taxes</span>
+    </span>
+    <span class="cart-bar__cta">View cart <i class="pi pi-arrow-right" aria-hidden="true"></i></span>
+  </a>
+
+  <!-- Phones/tablets: app-style bottom tab bar. -->
+  <nav class="tabbar" aria-label="Main">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="exactPath">
+      <i class="pi pi-home" aria-hidden="true"></i><span>Home</span>
+    </a>
+    <a routerLink="/menu" routerLinkActive="active">
+      <i class="pi pi-th-large" aria-hidden="true"></i><span>Menu</span>
+    </a>
+    <a routerLink="/cart" routerLinkActive="active">
+      <span class="tabbar__icon">
+        <i class="pi pi-shopping-bag" aria-hidden="true"></i>
+        <span *ngIf="totals.itemCount" class="count-badge">{{ totals.itemCount }}</span>
+      </span>
+      <span>Cart</span>
+    </a>
+    <a routerLink="/confirmation" routerLinkActive="active">
+      <i class="pi pi-list" aria-hidden="true"></i><span>My order</span>
+    </a>
+  </nav>
+</ng-container>
+
+<p-toast [key]="toastKey" position="top-center" [breakpoints]="toastBreakpoints" styleClass="app-toast"
+  hideTransitionOptions="100ms ease-in">
+  <ng-template let-message pTemplate="message">
+    <div class="app-toast__body">
+      <i class="pi app-toast__icon" aria-hidden="true"
+        [ngClass]="message.severity === 'success' ? 'pi-check-circle' : 'pi-info-circle'"></i>
+      <div class="app-toast__text">
+        <b>{{ message.summary }}</b>
+        <small>{{ message.detail }}</small>
+      </div>
+      <button *ngIf="message.data?.action as action" type="button" class="app-toast__action"
+        (click)="runToastAction(action)">
+        {{ action.label }}
+      </button>
+    </div>
+  </ng-template>
+</p-toast>

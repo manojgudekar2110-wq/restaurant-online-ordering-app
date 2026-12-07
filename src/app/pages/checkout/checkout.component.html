@@ -1,0 +1,149 @@
+<app-page-hero eyebrow="Almost there" title="Make it" highlight="yours."
+  subtitle="Just a few details and we'll get cooking."></app-page-hero>
+
+<ng-container *ngIf="vm$ | async as vm">
+  <section class="container checkout" *ngIf="vm.items.length; else emptyCheckout">
+    <form id="checkout-form" class="checkout__form" [formGroup]="form" (ngSubmit)="placeOrder()" novalidate>
+      <!-- Step 1: customer -->
+      <div class="panel step" role="group" aria-labelledby="step-details">
+        <div class="step__title">
+          <span class="step__number" aria-hidden="true">1</span>
+          <div>
+            <h2 id="step-details">Your details</h2>
+            <p>Who should we prepare this order for?</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input pInputText id="fullName" type="text" formControlName="fullName" autocomplete="name"
+            autocapitalize="words" placeholder="e.g. Priya Sharma" [class.p-invalid]="showError('fullName')"
+            [attr.aria-invalid]="showError('fullName')" aria-describedby="fullName-error" />
+          <small class="field__error" id="fullName-error" *ngIf="showError('fullName')">
+            Please enter your name (at least 2 characters).
+          </small>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="phone">Mobile number</label>
+            <div class="phone">
+              <span class="phone__prefix" aria-hidden="true">+91</span>
+              <input pInputText id="phone" type="tel" inputmode="numeric" formControlName="phone"
+                autocomplete="tel-national" maxlength="10" placeholder="10-digit number"
+                [class.p-invalid]="showError('phone')" [attr.aria-invalid]="showError('phone')"
+                aria-describedby="phone-error" />
+            </div>
+            <small class="field__error" id="phone-error" *ngIf="showError('phone')">
+              Enter a valid 10-digit mobile number.
+            </small>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input pInputText id="email" type="email" inputmode="email" formControlName="email" autocomplete="email"
+              placeholder="you@example.com" [class.p-invalid]="showError('email')"
+              [attr.aria-invalid]="showError('email')" aria-describedby="email-error" />
+            <small class="field__error" id="email-error" *ngIf="showError('email')">
+              Enter a valid email address.
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: delivery or pickup -->
+      <div class="panel step" role="group" aria-labelledby="step-fulfilment">
+        <div class="step__title">
+          <span class="step__number" aria-hidden="true">2</span>
+          <div>
+            <h2 id="step-fulfilment">Delivery or pickup?</h2>
+            <p>Choose what works best for you.</p>
+          </div>
+        </div>
+
+        <p-selectButton formControlName="orderType" [options]="orderTypeOptions" optionLabel="label"
+          optionValue="value" styleClass="order-type" ariaLabelledBy="step-fulfilment">
+          <ng-template let-option>
+            <span class="order-type__option">
+              <i [class]="option.icon" aria-hidden="true"></i>
+              <b>{{ option.label }}</b>
+              <small>{{ option.hint }}</small>
+            </span>
+          </ng-template>
+        </p-selectButton>
+
+        <div class="field" *ngIf="vm.orderType === 'delivery'; else pickupInfo">
+          <label for="address">Delivery address</label>
+          <textarea pInputTextarea id="address" rows="3" formControlName="address" autocomplete="street-address"
+            placeholder="House / flat, street, area, landmark, city" [class.p-invalid]="showError('address')"
+            [attr.aria-invalid]="showError('address')" aria-describedby="address-error"></textarea>
+          <small class="field__error" id="address-error" *ngIf="showError('address')">
+            Please enter your complete delivery address.
+          </small>
+          <small class="field__hint">
+            <i class="pi pi-map-marker" aria-hidden="true"></i>
+            Cooked fresh at {{ kitchenName }}, {{ kitchenLocation }} and delivered to your door.
+          </small>
+        </div>
+        <ng-template #pickupInfo>
+          <div class="pickup" role="region" aria-label="Pickup location">
+            <p class="pickup__eta">
+              <i class="pi pi-clock" aria-hidden="true"></i>
+              <span>Ready for pickup in about <b>{{ vm.eta }}</b>. Show your order number at the counter.</span>
+            </p>
+            <app-restaurant-info></app-restaurant-info>
+          </div>
+        </ng-template>
+
+        <div class="field">
+          <label for="instructions">Cooking or {{ vm.orderType }} instructions <span class="optional">(optional)</span></label>
+          <textarea pInputTextarea id="instructions" rows="2" formControlName="instructions" maxlength="200"
+            placeholder="e.g. less spicy, ring the bell"></textarea>
+        </div>
+      </div>
+    </form>
+
+    <!-- Step 3: review & place -->
+    <aside class="panel checkout__summary" aria-labelledby="step-review">
+      <div class="step__title">
+        <span class="step__number" aria-hidden="true">3</span>
+        <div>
+          <h2 id="step-review">Review your order</h2>
+          <p>{{ vm.totals.itemCount }} {{ vm.totals.itemCount === 1 ? 'item' : 'items' }}</p>
+        </div>
+      </div>
+
+      <ul class="mini-lines">
+        <li *ngFor="let item of vm.items; trackBy: trackByFoodId">
+          <img appImgFallback [src]="item.food.image | imgSize: 96 : 1" [alt]="item.food.name" width="44" height="44"
+            loading="lazy" decoding="async" crossorigin="anonymous" />
+          <span class="mini-lines__name"><b>{{ item.food.name }}</b><small>Qty {{ item.quantity }}</small></span>
+          <span class="mini-lines__price">{{ item.food.price * item.quantity | price }}</span>
+        </li>
+      </ul>
+
+      <app-order-summary [totals]="vm.totals" [orderType]="vm.orderType"></app-order-summary>
+
+      <p class="eta">
+        <i class="pi pi-clock" aria-hidden="true"></i>
+        {{ vm.orderType === 'pickup' ? 'Ready for pickup in' : 'Arrives in' }} <b>{{ vm.eta }}</b>
+      </p>
+
+      <button pButton type="submit" form="checkout-form" class="place-order" icon="pi pi-check" [loading]="placing"
+        [label]="'Place order · ' + (vm.totals.total | price)"></button>
+
+      <p class="secure-note">
+        <i class="pi pi-shield" aria-hidden="true"></i>
+        Pay on {{ vm.orderType }} with cash or UPI. No card details needed.
+      </p>
+      <a routerLink="/cart" class="back-link">← Edit basket</a>
+    </aside>
+  </section>
+
+  <ng-template #emptyCheckout>
+    <app-empty-state icon="pi pi-shopping-bag" title="Your basket is empty"
+      message="Add a few dishes before heading to checkout.">
+      <a pButton routerLink="/menu" label="Browse the menu" icon="pi pi-arrow-right" iconPos="right"></a>
+    </app-empty-state>
+  </ng-template>
+</ng-container>

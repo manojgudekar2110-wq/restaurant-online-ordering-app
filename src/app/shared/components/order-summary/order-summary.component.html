@@ -1,0 +1,31 @@
+<div class="progress" *ngIf="showFreeDeliveryProgress && orderType === 'delivery' && totals.subtotal > 0">
+  <ng-container *ngIf="remainingForFreeDelivery > 0; else unlocked">
+    <p>Add <b>{{ remainingForFreeDelivery | price }}</b> more for <b>free delivery</b></p>
+    <p-progressBar [value]="freeDeliveryProgress" [showValue]="false" styleClass="progress__bar"
+      aria-label="Progress towards free delivery"></p-progressBar>
+  </ng-container>
+  <ng-template #unlocked>
+    <p class="progress__unlocked"><i class="pi pi-check-circle" aria-hidden="true"></i> You've unlocked free delivery!</p>
+  </ng-template>
+</div>
+
+<dl class="summary">
+  <div class="summary__line">
+    <dt>Item total <span>({{ totals.itemCount }} {{ totals.itemCount === 1 ? 'item' : 'items' }})</span></dt>
+    <dd>{{ totals.subtotal | price }}</dd>
+  </div>
+  <div class="summary__line">
+    <dt>{{ orderType === 'pickup' ? 'Pickup charge' : 'Delivery fee' }}</dt>
+    <dd [class.summary__free]="totals.deliveryFee === 0">
+      {{ totals.deliveryFee ? (totals.deliveryFee | price) : 'FREE' }}
+    </dd>
+  </div>
+  <div class="summary__line">
+    <dt>Taxes ({{ taxPercent }}% GST)</dt>
+    <dd>{{ totals.tax | price }}</dd>
+  </div>
+  <div class="summary__total">
+    <dt>{{ totalLabel }}</dt>
+    <dd>{{ totals.total | price }}</dd>
+  </div>
+</dl>

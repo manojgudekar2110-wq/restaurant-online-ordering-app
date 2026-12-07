@@ -1,0 +1,93 @@
+<app-page-hero eyebrow="Made fresh, just for you" title="Explore the" highlight="menu."
+  subtitle="Find your next favourite, one delicious bite at a time."></app-page-hero>
+
+<ng-container *ngIf="{ vm: vm$ | async, qty: quantities$ | async } as state">
+  <ng-container *ngIf="state.vm as vm">
+    <!-- Pinned under the header while scrolling the list. On phones the search row slides up under the
+         header and only the quick filters and categories stay visible (more room for dishes). -->
+    <div class="toolbar">
+      <div class="container toolbar__inner">
+        <div class="toolbar__search" role="search">
+          <label class="visually-hidden" for="menu-search">Search the menu</label>
+          <i class="pi pi-search toolbar__search-icon" aria-hidden="true"></i>
+          <input pInputText id="menu-search" class="toolbar__input" type="search" enterkeyhint="search"
+            autocomplete="off" placeholder="Search dishes or ingredients" [formControl]="searchControl" />
+          <button *ngIf="searchControl.value" type="button" class="toolbar__clear" aria-label="Clear search"
+            (click)="clearSearch()">
+            <i class="pi pi-times" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="toolbar__filters" role="group" aria-label="Quick filters">
+          <button type="button" class="chip" [class.chip--active]="vm.diet === 'veg'"
+            [attr.aria-pressed]="vm.diet === 'veg'" (click)="toggleDiet(vm.diet, 'veg')">
+            <app-veg-mark [isVeg]="true" aria-hidden="true"></app-veg-mark> Veg
+            <i *ngIf="vm.diet === 'veg'" class="pi pi-times chip__x" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="chip" [class.chip--active]="vm.diet === 'nonveg'"
+            [attr.aria-pressed]="vm.diet === 'nonveg'" (click)="toggleDiet(vm.diet, 'nonveg')">
+            <app-veg-mark [isVeg]="false" aria-hidden="true"></app-veg-mark> Non-veg
+            <i *ngIf="vm.diet === 'nonveg'" class="pi pi-times chip__x" aria-hidden="true"></i>
+          </button>
+          <button *ngFor="let rating of ratingFilters" type="button" class="chip"
+            [class.chip--active]="vm.minRating === rating" [attr.aria-pressed]="vm.minRating === rating"
+            [attr.aria-label]="'Rated ' + rating + ' and above'" (click)="toggleRating(vm.minRating, rating)">
+            <i class="pi pi-star-fill chip__star" aria-hidden="true"></i> {{ rating | number: '1.1-1' }}+
+            <i *ngIf="vm.minRating === rating" class="pi pi-times chip__x" aria-hidden="true"></i>
+          </button>
+          <button *ngIf="vm.diet || vm.minRating" type="button" class="chip chip--clear" (click)="clearQuickFilters()">
+            Clear filters
+          </button>
+        </div>
+
+        <div class="toolbar__pills" role="group" aria-label="Filter by category">
+          <button type="button" class="pill" *ngFor="let category of categories; trackBy: trackByName"
+            [class.pill--active]="vm.category === category.name" [attr.aria-pressed]="vm.category === category.name"
+            (click)="selectCategory(category.name)">
+            <span aria-hidden="true">{{ category.emoji }}</span> {{ category.name }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <section class="container menu" aria-labelledby="menu-results">
+      <h2 class="menu__count" id="menu-results" aria-live="polite">
+        <b>{{ vm.total }}</b> {{ vm.diet === 'veg' ? 'veg' : vm.diet === 'nonveg' ? 'non-veg' : '' }}
+        {{ vm.total === 1 ? 'dish' : 'dishes' }}
+        <ng-container *ngIf="vm.term"> for “{{ vm.term }}”</ng-container>
+        <ng-container *ngIf="vm.category !== allCategories"> in {{ vm.category }}</ng-container>
+        <ng-container *ngIf="vm.minRating"> rated {{ vm.minRating | number: '1.1-1' }}+</ng-container>
+      </h2>
+
+      <ul class="menu__grid" *ngIf="vm.total; else noResults">
+        <li *ngFor="let food of vm.visible; trackBy: trackById; let i = index">
+          <app-food-card [food]="food" [eager]="i < 3" [quantity]="state.qty?.[food.id] ?? 0" (add)="add($event)"
+            (increase)="increase($event)" (decrease)="decrease($event)" (open)="detail.open($event)"></app-food-card>
+        </li>
+      </ul>
+
+      <!-- Loads the next batch automatically near the end of the list; the button covers keyboard users. -->
+      <div class="menu__more" *ngIf="vm.hasMore" (appInViewport)="showMore()">
+        <span>Showing {{ vm.visible.length }} of {{ vm.total }} dishes</span>
+        <button pButton type="button" class="p-button-outlined" icon="pi pi-angle-down" label="Show more dishes"
+          (click)="showMore()"></button>
+      </div>
+
+      <ng-template #noResults>
+        <app-empty-state *ngIf="menuUnavailable; else noMatches" icon="pi pi-wifi" title="We couldn't load the menu"
+          message="Check your connection and try again.">
+          <button pButton type="button" label="Try again" icon="pi pi-refresh" (click)="reload()"></button>
+        </app-empty-state>
+      </ng-template>
+
+      <ng-template #noMatches>
+        <app-empty-state icon="pi pi-search" title="No dishes found"
+          message="Try a different search, another category or fewer filters.">
+          <button pButton type="button" label="Show all dishes" icon="pi pi-refresh" (click)="resetFilters()"></button>
+        </app-empty-state>
+      </ng-template>
+    </section>
+  </ng-container>
+</ng-container>
+
+<app-food-detail-dialog #detail></app-food-detail-dialog>

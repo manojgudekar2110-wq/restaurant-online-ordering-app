@@ -1,0 +1,69 @@
+<section class="container confirmation" *ngIf="order; else noOrder">
+  <div class="confirmation__hero">
+    <div class="success" aria-hidden="true"><i class="pi pi-check"></i></div>
+    <span class="eyebrow">Order confirmed</span>
+    <h1>That's a <em>wrap!</em></h1>
+    <p class="confirmation__lead">
+      Thanks, {{ order.customer.fullName }}. Your order is in the kitchen and we'll keep you posted on
+      {{ order.customer.phone }}.
+    </p>
+    <div class="order-id">Order number <b>#{{ order.orderId }}</b></div>
+  </div>
+
+  <div class="panel status">
+    <div class="status__head">
+      <i [class]="isPickup ? 'pi pi-building' : 'pi pi-truck'" aria-hidden="true"></i>
+      <div>
+        <b>{{ isPickup ? 'Ready for pickup in' : 'Arriving in' }} {{ order.estimatedTime }}</b>
+        <small>{{ isPickup ? 'Collect it from our kitchen:' : 'Delivering to:' }}</small>
+      </div>
+    </div>
+
+    <app-restaurant-info *ngIf="isPickup; else deliveryAddress" class="status__body"
+      [show]="['address', 'landmark', 'hours', 'directions']"></app-restaurant-info>
+    <ng-template #deliveryAddress>
+      <address class="status__body status__address">
+        <b>{{ order.customer.fullName }}</b>
+        <span>{{ order.customer.address }}</span>
+        <span>{{ order.customer.phone }}</span>
+        <small class="status__from">
+          <i class="pi pi-map-marker" aria-hidden="true"></i> Prepared at {{ kitchenName }}, {{ kitchenLocation }}
+        </small>
+      </address>
+    </ng-template>
+  </div>
+
+  <div class="panel">
+    <h2>Order details</h2>
+    <ul class="items">
+      <li *ngFor="let item of order.items">
+        <span><b>{{ item.quantity }} ×</b> {{ item.name }}</span>
+        <span>{{ item.price * item.quantity | price }}</span>
+      </li>
+    </ul>
+    <app-order-summary [totals]="order.totals" [orderType]="order.customer.orderType"
+      [totalLabel]="isPickup ? 'Pay at pickup' : 'Pay on delivery'"></app-order-summary>
+    <p class="meta">
+      Placed {{ order.createdAt | date: 'd MMM y, h:mm a' }} · Confirmation sent to {{ order.customer.email }}
+    </p>
+    <p class="meta" *ngIf="order.customer.instructions">Note: “{{ order.customer.instructions }}”</p>
+  </div>
+
+  <div class="panel" aria-labelledby="help-title">
+    <h2 id="help-title">Need help with your order?</h2>
+    <p class="help__lead">Call or email the kitchen and quote order <b>#{{ order.orderId }}</b>.</p>
+    <app-restaurant-info [show]="['contact']"></app-restaurant-info>
+  </div>
+
+  <div class="actions">
+    <a pButton routerLink="/menu" label="Order something else" icon="pi pi-plus"></a>
+    <a pButton routerLink="/" class="p-button-outlined" label="Back to home" icon="pi pi-home"></a>
+  </div>
+</section>
+
+<ng-template #noOrder>
+  <app-empty-state icon="pi pi-inbox" title="No recent order found"
+    message="Once you place an order, its confirmation will appear here.">
+    <a pButton routerLink="/menu" label="Explore the menu" icon="pi pi-arrow-right" iconPos="right"></a>
+  </app-empty-state>
+</ng-template>

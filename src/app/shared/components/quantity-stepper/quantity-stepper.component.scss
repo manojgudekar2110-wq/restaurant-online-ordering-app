@@ -1,0 +1,59 @@
+:host {
+  display: inline-flex;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 12px;
+  background: var(--cb-action);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(214, 60, 23, 0.22);
+}
+
+.stepper__btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px; // >= 40px touch target on phones
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.8rem;
+
+  &:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.stepper__value {
+  min-width: 1.75rem;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper--lg {
+  .stepper__btn {
+    width: 48px;
+    height: 48px;
+    font-size: 0.95rem;
+  }
+
+  .stepper__value {
+    min-width: 2.25rem;
+    font-size: 1.1rem;
+  }
+}

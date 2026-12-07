@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CraveBite | Food worth craving</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Browse the CraveBite menu, build your order and check out in seconds. Delivery or pickup.">
+  <meta name="theme-color" content="#f45b35">
+  <meta name="color-scheme" content="light">
+
+  <!-- PWA / installability -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CraveBite">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Start these downloads in parallel with the app's scripts instead of after them. -->
+  <link rel="preload" href="assets/data/menu.json" as="fetch" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>
+    // Home page LCP: fetch the hero photo before Angular boots. Must match HERO_IMAGE in
+    // home.component.ts and sizedImage() in image.pipes.ts, so the <img> reuses this download.
+    (function () {
+      if (location.pathname !== '/') return;
+      var url = 'https://images.unsplash.com/photo-1513104890138-7c749659a591';
+      [
+        { media: '(max-width: 1023.98px)', widths: [480, 720, 960, 1200], aspect: 0.45, sizes: 'calc(100vw - 32px)' },
+        { media: '(min-width: 1024px)', widths: [400, 800], aspect: 0.95, sizes: '400px' }
+      ].forEach(function (v) {
+        var link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.media = v.media;
+        link.crossOrigin = 'anonymous';
+        link.setAttribute('fetchpriority', 'high');
+        link.setAttribute('imagesizes', v.sizes);
+        link.setAttribute('imagesrcset', v.widths.map(function (w) {
+          return url + '?w=' + w + '&h=' + Math.round(w * v.aspect) + '&q=70&auto=format&fit=crop ' + w + 'w';
+        }).join(', '));
+        document.head.appendChild(link);
+      });
+    })();
+  </script>
+
+  <!-- Fonts (crossorigin so the service worker can cache them for offline use).
+       Production builds inline this CSS, so only fonts.gstatic.com is contacted at runtime. -->
+  <link rel="stylesheet" crossorigin
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+</head>
+<body>
+  <app-root></app-root>
+  <noscript>Please enable JavaScript to order from CraveBite.</noscript>
+</body>
+</html>

@@ -1,0 +1,88 @@
+:host {
+  display: block;
+}
+
+.summary {
+  margin: 0;
+}
+
+.summary__line,
+.summary__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+
+  dt,
+  dd {
+    margin: 0;
+  }
+}
+
+.summary__line {
+  padding: 7px 0;
+  font-size: 0.95rem;
+
+  dt {
+    color: var(--cb-muted);
+
+    span {
+      font-size: 0.85rem;
+    }
+  }
+
+  dd {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.summary__free {
+  color: var(--cb-green);
+  font-weight: 800 !important;
+}
+
+.summary__total {
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--cb-line-strong);
+  font-weight: 800;
+
+  dt {
+    font-size: 1rem;
+  }
+
+  dd {
+    font-size: 1.35rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.progress {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: var(--cb-radius-md);
+  background: var(--cb-warm);
+
+  p {
+    margin: 0 0 8px;
+    font-size: 0.875rem;
+    color: var(--cb-ink);
+  }
+}
+
+:host ::ng-deep .progress__bar {
+  height: 6px;
+  border-radius: 99px;
+  background: #fde3d6;
+}
+
+.progress__unlocked {
+  margin: 0 !important;
+  font-weight: 700;
+  color: var(--cb-green) !important;
+
+  i {
+    margin-right: 4px;
+  }
+}

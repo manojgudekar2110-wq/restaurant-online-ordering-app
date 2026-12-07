@@ -1,0 +1,38 @@
+{
+  "name": "cravebite-angular14",
+  "version": "1.0.0",
+  "scripts": {
+    "ng": "ng",
+    "css:vendor": "node scripts/build-vendor-css.js",
+    "prestart": "npm run css:vendor",
+    "start": "ng serve -o",
+    "prebuild": "npm run css:vendor",
+    "build": "ng build",
+    "prebuild:prod": "npm run css:vendor",
+    "build:prod": "ng build --configuration production"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "~14.2.0",
+    "@angular/common": "~14.2.0",
+    "@angular/compiler": "~14.2.0",
+    "@angular/core": "~14.2.0",
+    "@angular/forms": "~14.2.0",
+    "@angular/platform-browser": "~14.2.0",
+    "@angular/platform-browser-dynamic": "~14.2.0",
+    "@angular/router": "~14.2.0",
+    "@angular/service-worker": "~14.2.0",
+    "primeicons": "^6.0.1",
+    "primeng": "^14.2.3",
+    "rxjs": "~7.5.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.11.4"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "~14.2.13",
+    "@angular/cli": "~14.2.13",
+    "@angular/compiler-cli": "~14.2.0",
+    "@types/node": "14.18.63",
+    "typescript": "~4.7.4"
+  }
+}

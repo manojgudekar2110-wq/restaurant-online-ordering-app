@@ -1,0 +1,64 @@
+<app-page-hero eyebrow="Just one more step" title="Your" highlight="basket."
+  subtitle="All the good stuff, gathered in one place."></app-page-hero>
+
+<ng-container *ngIf="vm$ | async as vm">
+  <section class="container cart" *ngIf="vm.items.length; else emptyCart">
+    <div class="panel cart__items">
+      <div class="panel__heading">
+        <h2>Your items <span class="count">{{ vm.totals.itemCount }}</span></h2>
+        <a routerLink="/menu" class="text-link"><i class="pi pi-plus" aria-hidden="true"></i> Add more</a>
+      </div>
+
+      <ul class="lines">
+        <li class="line" *ngFor="let item of vm.items; trackBy: trackByFoodId">
+          <img appImgFallback class="line__image" [src]="item.food.image | imgSize: 160 : 1" [alt]="item.food.name"
+            width="160" height="160" loading="lazy" decoding="async" crossorigin="anonymous" />
+          <div class="line__info">
+            <div class="line__name">
+              <app-veg-mark [isVeg]="item.food.isVeg"></app-veg-mark>
+              <h3>{{ item.food.name }}</h3>
+            </div>
+            <p class="line__unit">{{ item.food.price | price }} each</p>
+            <button type="button" class="line__remove" (click)="remove(item)">
+              <i class="pi pi-trash" aria-hidden="true"></i> Remove
+            </button>
+          </div>
+          <div class="line__actions">
+            <app-quantity-stepper [quantity]="item.quantity" [itemName]="item.food.name" (increase)="increase(item)"
+              (decrease)="decrease(item)"></app-quantity-stepper>
+            <strong class="line__total">{{ item.food.price * item.quantity | price }}</strong>
+          </div>
+        </li>
+      </ul>
+
+      <p class="cart__note"><i class="pi pi-heart" aria-hidden="true"></i> Your food is made fresh after you place your
+        order.</p>
+    </div>
+
+    <aside class="panel cart__summary" aria-labelledby="bill-title">
+      <h2 id="bill-title">Bill details</h2>
+      <app-order-summary [totals]="vm.totals" [showFreeDeliveryProgress]="true"></app-order-summary>
+      <p class="cart__hint"><i class="pi pi-info-circle" aria-hidden="true"></i> Choose pickup at checkout and the
+        delivery fee is waived.</p>
+      <a pButton routerLink="/checkout" class="cart__cta" label="Proceed to checkout" icon="pi pi-arrow-right"
+        iconPos="right"></a>
+      <a routerLink="/menu" class="back-link">← Keep browsing</a>
+    </aside>
+
+    <!-- Phones: checkout action always within thumb reach. -->
+    <div class="checkout-bar">
+      <div class="checkout-bar__total">
+        <small>To pay</small>
+        <b>{{ vm.totals.total | price }}</b>
+      </div>
+      <a pButton routerLink="/checkout" label="Checkout" icon="pi pi-arrow-right" iconPos="right"></a>
+    </div>
+  </section>
+
+  <ng-template #emptyCart>
+    <app-empty-state icon="pi pi-shopping-bag" title="Your basket is feeling lonely"
+      message="Looks like you haven't added anything delicious yet.">
+      <a pButton routerLink="/menu" label="Explore the menu" icon="pi pi-arrow-right" iconPos="right"></a>
+    </app-empty-state>
+  </ng-template>
+</ng-container>

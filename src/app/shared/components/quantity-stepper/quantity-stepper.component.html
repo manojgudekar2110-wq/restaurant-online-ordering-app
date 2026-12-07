@@ -1,0 +1,11 @@
+<div class="stepper" [class.stepper--lg]="size === 'lg'" role="group" [attr.aria-label]="'Quantity of ' + itemName">
+  <button type="button" class="stepper__btn" (click)="decrease.emit()"
+    [attr.aria-label]="quantity <= 1 ? 'Remove ' + itemName : 'Decrease quantity of ' + itemName">
+    <i class="pi" [ngClass]="quantity <= 1 ? 'pi-trash' : 'pi-minus'" aria-hidden="true"></i>
+  </button>
+  <output class="stepper__value" aria-live="polite">{{ quantity }}</output>
+  <button type="button" class="stepper__btn" (click)="increase.emit()" [disabled]="quantity >= max"
+    [attr.aria-label]="'Increase quantity of ' + itemName">
+    <i class="pi pi-plus" aria-hidden="true"></i>
+  </button>
+</div>

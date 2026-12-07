@@ -1,0 +1,194 @@
+@use 'mixins' as *;
+
+/* PrimeNG renders the dialog inside this component, so its internals need ::ng-deep. */
+:host ::ng-deep {
+  .food-sheet {
+    width: 560px;
+    max-width: calc(100vw - 32px);
+    max-height: 90vh;
+    border-radius: var(--cb-radius-xl);
+    overflow: hidden;
+    background: #fff; // Lara only paints header/content/footer; the sheet handle needs a surface too
+
+    .p-dialog-header {
+      padding: 18px 20px 12px;
+
+      .p-dialog-title {
+        font-family: var(--cb-font-heading);
+        font-size: 1.3rem;
+        letter-spacing: -0.02em;
+      }
+    }
+
+    .p-dialog-content {
+      padding: 0 20px 8px;
+    }
+
+    .p-dialog-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--cb-line);
+    }
+
+    .p-dialog-header-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--cb-cream);
+    }
+  }
+
+  .detail__tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+  }
+
+  .detail__ingredients .p-chip {
+    background: var(--cb-cream);
+    border: 1px solid var(--cb-line);
+    color: var(--cb-ink);
+    font-size: 0.85rem;
+  }
+}
+
+/* Phones: full-width bottom sheet. */
+@include below(sm) {
+  :host ::ng-deep .food-sheet {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 88vh;
+    margin: 0 !important;
+    border-radius: var(--cb-radius-xl) var(--cb-radius-xl) 0 0;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 4px;
+      margin: 8px auto 0;
+      border-radius: 4px;
+      background: var(--cb-line-strong);
+    }
+
+    .p-dialog-footer {
+      padding-bottom: calc(14px + var(--cb-safe-bottom));
+    }
+  }
+}
+
+.detail__image {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--cb-radius-lg);
+  background: var(--cb-cream);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.detail__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.detail__spicy {
+  color: var(--cb-red);
+}
+
+.detail__category {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--cb-primary-soft);
+  color: var(--cb-action);
+  font-size: 0.8rem;
+}
+
+.detail__description {
+  margin: 10px 0 16px;
+  line-height: 1.6;
+  color: var(--cb-muted);
+}
+
+.detail__facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 10px 6px;
+    border: 1px solid var(--cb-line);
+    border-radius: var(--cb-radius-md);
+    text-align: center;
+  }
+
+  i {
+    margin-bottom: 4px;
+    color: var(--cb-primary);
+  }
+
+  b {
+    font-size: 0.95rem;
+  }
+
+  small {
+    font-size: 0.75rem;
+    color: var(--cb-muted);
+  }
+}
+
+.detail__subtitle {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+
+.detail__ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+
+.detail__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.detail__price {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+
+  small {
+    font-size: 0.75rem;
+    color: var(--cb-muted);
+  }
+
+  b {
+    font-size: 1.4rem;
+  }
+}
+
+.detail__add {
+  min-height: 48px;
+  margin: 0 !important;
+  padding-inline: 1.5rem;
+}

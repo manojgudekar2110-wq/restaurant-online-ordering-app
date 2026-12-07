@@ -1,0 +1,112 @@
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Your new favourite food spot</span>
+      <h1>Good food.<br /><em>Great</em> mood.</h1>
+      <p class="hero__lead">
+        Big flavours, fresh ingredients and little moments of happiness — delivered right to your door.
+      </p>
+
+      <form class="search" role="search" (submit)="$event.preventDefault(); search(searchInput.value)">
+        <label class="visually-hidden" for="home-search">Search dishes</label>
+        <i class="pi pi-search search__icon" aria-hidden="true"></i>
+        <input #searchInput id="home-search" class="search__input" type="search" enterkeyhint="search"
+          autocomplete="off" placeholder="Search pizza, pasta, desserts…" />
+        <button pButton type="submit" class="search__btn" icon="pi pi-arrow-right" iconPos="right" label="Find"></button>
+      </form>
+
+      <ul class="hero__perks">
+        <li><i class="pi pi-check-circle" aria-hidden="true"></i> Freshly prepared</li>
+        <li><i class="pi pi-clock" aria-hidden="true"></i> 30-min delivery</li>
+        <li><i class="pi pi-tag" aria-hidden="true"></i> Free over {{ freeDeliveryThreshold | price }}</li>
+      </ul>
+    </div>
+
+    <div class="hero__visual">
+      <!-- Art-directed: a wide crop for the phone/tablet banner, a near-square one for the desktop hero.
+           index.html preloads these exact URLs, so keep both in sync (see HERO in home.component.ts). -->
+      <picture>
+        <source media="(min-width: 1024px)" [sizes]="hero.desktop.sizes"
+          [srcset]="hero.url | imgSrcset: hero.desktop.widths : hero.desktop.aspect" />
+        <img appImgFallback class="hero__image" fetchpriority="high" decoding="async" crossorigin="anonymous"
+          [sizes]="hero.mobile.sizes" [srcset]="hero.url | imgSrcset: hero.mobile.widths : hero.mobile.aspect"
+          [src]="hero.url | imgSize: 720 : hero.mobile.aspect" alt="Freshly baked pizza with basil" width="720"
+          height="324" />
+      </picture>
+      <div class="float-card float-card--rating">
+        <span class="float-card__icon" aria-hidden="true">★</span>
+        <div><b>4.9/5</b><small>12k+ happy diners</small></div>
+      </div>
+      <div class="float-card float-card--time">
+        <span class="float-card__icon float-card__icon--green" aria-hidden="true"><i class="pi pi-bolt"></i></span>
+        <div><b>30 min</b><small>Lightning fast</small></div>
+      </div>
+      <div class="hero__sticker" aria-hidden="true">MADE<br />WITH LOVE <i class="pi pi-heart-fill"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" aria-label="Why CraveBite">
+  <div class="container trust__inner">
+    <div class="trust__item"><i class="pi pi-star" aria-hidden="true"></i><span><b>Fresh ingredients</b><small>Quality in every bite</small></span></div>
+    <div class="trust__item"><i class="pi pi-truck" aria-hidden="true"></i><span><b>Quick delivery</b><small>Hot at your door</small></span></div>
+    <div class="trust__item"><i class="pi pi-shield" aria-hidden="true"></i><span><b>Safe & hygienic</b><small>Always made fresh</small></span></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="categories-title">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Find your favourite</span>
+        <h2 id="categories-title">What are you <em>in the mood for?</em></h2>
+      </div>
+      <a routerLink="/menu" class="text-link">Full menu <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+
+    <ul class="categories">
+      <li *ngFor="let category of categories">
+        <a class="category" routerLink="/menu" [queryParams]="{ category: category.name }">
+          <span class="category__emoji" aria-hidden="true">{{ category.emoji }}</span>
+          <span class="category__name">{{ category.name }}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="popular-title" *ngIf="popular.length">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">The crowd pleasers</span>
+        <h2 id="popular-title">Popular <em>right now.</em></h2>
+        <p class="section-heading__subtitle">The dishes everyone keeps coming back for.</p>
+      </div>
+      <a routerLink="/menu" class="text-link">Explore <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+
+    <ul class="popular" *ngIf="{ qty: quantities$ | async } as vm">
+      <li *ngFor="let food of popular; trackBy: trackById; let i = index">
+        <app-food-card variant="tile" [food]="food" [eager]="i < 2" [quantity]="vm.qty?.[food.id] ?? 0"
+          (add)="add($event)" (increase)="increase($event)" (decrease)="decrease($event)"
+          (open)="detail.open($event)"></app-food-card>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="container">
+  <div class="promo">
+    <div class="promo__copy">
+      <span class="eyebrow">A little something extra</span>
+      <h2>Good things come<br />to those who <em>eat.</em></h2>
+      <p>Free delivery on every order above {{ freeDeliveryThreshold | price }}.</p>
+      <a pButton routerLink="/menu" class="p-button-secondary promo__cta" label="Order something lovely"
+        icon="pi pi-arrow-right" iconPos="right"></a>
+    </div>
+    <div class="promo__art" aria-hidden="true"><i class="pi pi-heart-fill"></i><span>HAPPY<br />BITES</span></div>
+  </div>
+</section>
+
+<app-food-detail-dialog #detail></app-food-detail-dialog>

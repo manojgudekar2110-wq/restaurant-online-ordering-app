@@ -1,0 +1,269 @@
+{
+  "categories": [
+    {
+      "name": "Pizza",
+      "emoji": "🍕"
+    },
+    {
+      "name": "Burgers",
+      "emoji": "🍔"
+    },
+    {
+      "name": "Pasta",
+      "emoji": "🍝"
+    },
+    {
+      "name": "Sides",
+      "emoji": "🍟"
+    },
+    {
+      "name": "Desserts",
+      "emoji": "🍰"
+    },
+    {
+      "name": "Drinks",
+      "emoji": "🥤"
+    }
+  ],
+  "foods": [
+    {
+      "id": 1,
+      "name": "Truffle Mushroom Pizza",
+      "category": "Pizza",
+      "price": 349,
+      "rating": 4.9,
+      "ratingCount": 1240,
+      "description": "Wild mushrooms, mozzarella, truffle oil and fresh herbs on a hand-stretched base.",
+      "image": "https://images.unsplash.com/photo-1579751626657-72bc17010498",
+      "prepTime": "20–25 min",
+      "calories": 820,
+      "isVeg": true,
+      "isPopular": true,
+      "ingredients": [
+        "Sourdough base",
+        "Wild mushrooms",
+        "Mozzarella",
+        "Truffle oil",
+        "Thyme"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Classic Margherita",
+      "category": "Pizza",
+      "price": 279,
+      "rating": 4.8,
+      "ratingCount": 980,
+      "description": "San Marzano tomato, creamy mozzarella and fresh basil. Simple and perfect.",
+      "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002",
+      "prepTime": "15–20 min",
+      "calories": 740,
+      "isVeg": true,
+      "ingredients": [
+        "Tomato sauce",
+        "Fresh mozzarella",
+        "Basil",
+        "Olive oil"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Smoky BBQ Burger",
+      "category": "Burgers",
+      "price": 299,
+      "rating": 4.9,
+      "ratingCount": 1532,
+      "description": "Grilled chicken patty, smoked cheddar, onion jam and house BBQ sauce.",
+      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd",
+      "prepTime": "15–20 min",
+      "calories": 690,
+      "isVeg": false,
+      "isPopular": true,
+      "ingredients": [
+        "Brioche bun",
+        "Chicken patty",
+        "Smoked cheddar",
+        "Onion jam",
+        "BBQ sauce"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Crispy Paneer Burger",
+      "category": "Burgers",
+      "price": 249,
+      "rating": 4.7,
+      "ratingCount": 864,
+      "description": "Crunchy paneer, lettuce, pickled onion and mint mayo in a toasted bun.",
+      "image": "https://images.unsplash.com/photo-1520072959219-c595dc870360",
+      "prepTime": "15–20 min",
+      "calories": 610,
+      "isVeg": true,
+      "isSpicy": true,
+      "ingredients": [
+        "Toasted bun",
+        "Crumbed paneer",
+        "Lettuce",
+        "Pickled onion",
+        "Mint mayo"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Creamy Alfredo Pasta",
+      "category": "Pasta",
+      "price": 319,
+      "rating": 4.8,
+      "ratingCount": 1107,
+      "description": "Penne tossed in a silky parmesan cream sauce with garlic and herbs.",
+      "image": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601",
+      "prepTime": "20 min",
+      "calories": 760,
+      "isVeg": true,
+      "isPopular": true,
+      "ingredients": [
+        "Penne",
+        "Parmesan",
+        "Fresh cream",
+        "Garlic",
+        "Parsley"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Spicy Arrabbiata",
+      "category": "Pasta",
+      "price": 289,
+      "rating": 4.6,
+      "ratingCount": 642,
+      "description": "Penne in a bold tomato, garlic and red chilli sauce.",
+      "image": "https://images.unsplash.com/photo-1551183053-bf91a1d81141",
+      "prepTime": "18 min",
+      "calories": 580,
+      "isVeg": true,
+      "isSpicy": true,
+      "ingredients": [
+        "Penne",
+        "Tomato",
+        "Garlic",
+        "Red chilli",
+        "Basil"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Crispy Chicken Bites",
+      "category": "Sides",
+      "price": 229,
+      "rating": 4.7,
+      "ratingCount": 903,
+      "description": "Golden, crunchy chicken bites served with a smoky chipotle dip.",
+      "image": "https://images.unsplash.com/photo-1562967914-608f82629710",
+      "prepTime": "12–15 min",
+      "calories": 450,
+      "isVeg": false,
+      "ingredients": [
+        "Chicken",
+        "Seasoned crumb",
+        "Chipotle dip"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Loaded Nachos",
+      "category": "Sides",
+      "price": 199,
+      "rating": 4.6,
+      "ratingCount": 571,
+      "description": "Corn chips, cheese sauce, salsa, jalapeños and sour cream.",
+      "image": "https://images.unsplash.com/photo-1582169296194-e4d644c48063",
+      "prepTime": "10 min",
+      "calories": 520,
+      "isVeg": true,
+      "isSpicy": true,
+      "ingredients": [
+        "Corn chips",
+        "Cheese sauce",
+        "Salsa",
+        "Jalapeños",
+        "Sour cream"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Chocolate Lava Cake",
+      "category": "Desserts",
+      "price": 169,
+      "rating": 4.9,
+      "ratingCount": 1388,
+      "description": "Warm chocolate cake with a gooey molten centre.",
+      "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c",
+      "prepTime": "10 min",
+      "calories": 410,
+      "isVeg": true,
+      "isPopular": true,
+      "ingredients": [
+        "Dark chocolate",
+        "Butter",
+        "Eggs",
+        "Cocoa"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Berry Cheesecake",
+      "category": "Desserts",
+      "price": 189,
+      "rating": 4.8,
+      "ratingCount": 702,
+      "description": "Silky baked cheesecake on a buttery biscuit base, topped with berry compote.",
+      "image": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad",
+      "prepTime": "5 min",
+      "calories": 430,
+      "isVeg": true,
+      "ingredients": [
+        "Cream cheese",
+        "Biscuit base",
+        "Mixed berries"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Mango Cooler",
+      "category": "Drinks",
+      "price": 129,
+      "rating": 4.7,
+      "ratingCount": 455,
+      "description": "Refreshing Alphonso mango, lime and mint cooler.",
+      "image": "https://images.unsplash.com/photo-1546173159-315724a31696",
+      "prepTime": "5 min",
+      "calories": 180,
+      "isVeg": true,
+      "ingredients": [
+        "Alphonso mango",
+        "Lime",
+        "Mint",
+        "Soda"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Cold Coffee",
+      "category": "Drinks",
+      "price": 149,
+      "rating": 4.8,
+      "ratingCount": 820,
+      "description": "Chilled coffee blended with creamy milk and a hint of vanilla.",
+      "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735",
+      "prepTime": "5 min",
+      "calories": 240,
+      "isVeg": true,
+      "ingredients": [
+        "Espresso",
+        "Milk",
+        "Vanilla",
+        "Ice"
+      ]
+    }
+  ]
+}
